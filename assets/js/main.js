@@ -348,7 +348,7 @@
     var stage = $("[data-viewer-stage]", root), canvas = $("[data-viewer-canvas]", root), ctx = canvas.getContext("2d");
     var thumbs = $("[data-viewer-thumbs]", root), caption = $("[data-viewer-caption]", root);
     var bar = $("[data-viewer-scale] span", root), barText = $("[data-viewer-scale] em", root);
-    var region = null, view = { x: 0, y: 0, z: 1 }, minZ = 0.05, tiles = {}, pending = false, W = 0, H = 0, dpr = 1;
+    var region = null, view = { x: 0, y: 0, z: 1 }, minZ = 0.05, tiles = {}, pending = false, W = 0, H = 0, dpr = 1, hilite = null, fly = null;
     function levelSize(l) { var s = Math.pow(2, region.levels - 1 - l); return [Math.ceil(region.width / s), Math.ceil(region.height / s)]; }
     function tile(l, tx, ty) {
       var key = region.id + "/" + l + "/" + tx + "_" + ty, t = tiles[key];
@@ -394,6 +394,12 @@
       want = Math.max(0, Math.min(region.levels - 1, want));
       paintLevel(0);
       for (var l = 1; l <= want; l++) paintLevel(l);
+      if (hilite) {                                    // the zoom-in pane's window, outlined on the region
+        var hx0 = view.x - W / 2 / view.z, hy0 = view.y - H / 2 / view.z;
+        ctx.lineWidth = 2.5; ctx.strokeStyle = "#ffd65a"; ctx.shadowColor = "rgba(0,0,0,.6)"; ctx.shadowBlur = 4;
+        ctx.strokeRect((hilite.x - hx0) * view.z, (hilite.y - hy0) * view.z, hilite.side * view.z, hilite.side * view.z);
+        ctx.shadowBlur = 0;
+      }
       // scale bar
       var umPerPx = region.mpp / view.z, target = 120 * umPerPx, nice = [10, 20, 50, 100, 200, 500, 1000, 2000, 5000, 10000], um = nice[0];
       for (var i = 0; i < nice.length; i++) if (nice[i] <= target) um = nice[i];
@@ -406,21 +412,58 @@
       view.x = wx - (cx - W / 2) / view.z; view.y = wy - (cy - H / 2) / view.z;
       clamp(); draw();
     }
+    function flyTo(p) {                               // centre the pane's window, about half the stage across, in ~0.7 s
+      hilite = p;
+      var z1 = Math.max(minZ, Math.min(2, 0.5 * Math.min(W, H) / p.side)), x1 = p.x + p.side / 2, y1 = p.y + p.side / 2;
+      var a = { x: view.x, y: view.y, z: view.z }, t0 = null, D = reduceMotion ? 0 : 700;
+      if (fly) cancelAnimationFrame(fly);
+      function step(now) {
+        if (t0 == null) t0 = now;
+        var u = D ? Math.min(1, (now - t0) / D) : 1, e = u < .5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2;
+        view.z = Math.exp(Math.log(a.z) + (Math.log(z1) - Math.log(a.z)) * e);
+        view.x = a.x + (x1 - a.x) * e; view.y = a.y + (y1 - a.y) * e;
+        clamp(); draw();
+        fly = u < 1 ? requestAnimationFrame(step) : null;
+      }
+      fly = requestAnimationFrame(step);
+      stage.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "nearest" });
+    }
+    function panesHtml(r) {
+      if (!r.panes) return r.panes_note ? '<p class="pane-note">' + r.panes_note + "</p>" : "";
+      var h = '<div class="pane-block"><p class="pane-head"><strong>Zoom-in panes: is the report followed?</strong> ' + r.pane_rule + '</p><div class="panes">';
+      r.panes.forEach(function (p, k) {
+        h += '<button type="button" class="pane" data-pane="' + k + '"><img src="' + p.img + '" alt="' + p.finding + ' (generated, 0.5 µm/px)" width="' + p.px + '" height="' + p.px + '" loading="lazy">' +
+          '<span class="pane-f">' + (k + 1) + " · " + p.finding + '</span><span class="pane-p">“' + p.phrase + '”</span><span class="pane-s">' + p.score_text + "</span></button>";
+      });
+      h += "</div>";
+      if (r.unexpressed && r.unexpressed.length) h += '<p class="pane-miss"><strong>Not shown:</strong> ' + r.unexpressed.map(function (u) { return "“" + u.phrase + "”: " + u.reason; }).join("; ") + ".</p>";
+      return h + "</div>";
+    }
     function show(r) {
-      region = r; resize(); fit(); minZ = view.z * 0.9; draw();
+      region = r; hilite = null; resize(); fit(); minZ = view.z * 0.9; draw();
       $$(".viewer-thumb", thumbs).forEach(function (b) { b.classList.toggle("is-active", b.dataset.id === r.id); b.setAttribute("aria-selected", String(b.dataset.id === r.id)); });
       var full = r.full_px[0].toLocaleString("en-US") + " × " + r.full_px[1].toLocaleString("en-US") + " px at 0.5 µm/px";
       var txt = "<strong>" + r.title.replace(/ x /g, " × ").replace(/\bum\//g, "µm/") + ".</strong> ";
       if (r.report) {
-        txt += "Shown at " + r.mpp.toFixed(1) + " µm/px (the whole region, downsampled), with a detail at full resolution. The whole region was conditioned on the summary below." + (r.note ? " " + r.note : "");
+        txt += (r.mpp > 0.51 ? "Shown at " + r.mpp.toFixed(1) + " µm/px (the whole region, downsampled), with a detail at full resolution." : "Zoom in to full resolution (0.5 µm/px).") + " The whole region was conditioned on the summary below." + (r.note ? " " + r.note : "");
         txt += '<div class="report-box"><div><span class="prompt-label">Report summary (conditioning text)</span><blockquote></blockquote></div><figure style="margin:0"><img src="' + r.detail + '" alt="Detail of the generated region at 0.5 µm/px" loading="lazy"><figcaption class="muted" style="font-size:.74rem;margin-top:4px">detail, 448 µm across</figcaption></figure></div>';
       } else if (r.id.indexOf("slide") === 0) {
         txt += "Generated at " + full + (r.mpp > 0.51 ? "; shown here up to " + r.mpp.toFixed(1) + " µm/px to keep the page small" : "; zoom in to full resolution") + ". No prompt was given: the model drew the tissue itself";
         txt += r.read ? "; a medical vision-language model (MedGemma-4B) reads it as " + r.read.organ + ", " + r.read.diagnosis + "." : ".";
         if (r.note) txt += " " + r.note;
       } else txt += "Shown at full resolution. No prompt was given; the layout comes from the coarse level of the cascade." + (r.note ? " " + r.note : "");
+      if (r.report) txt += panesHtml(r);
       caption.innerHTML = txt;
       if (r.report) $("blockquote", caption).textContent = r.report;
+      $$(".pane img", caption).forEach(function (im) {      // one image pixel per device pixel (CSS max-width keeps it in the row)
+        im.style.width = (+im.getAttribute("width") / Math.max(1, window.devicePixelRatio || 1)) + "px";
+      });
+      $$(".pane", caption).forEach(function (b) {
+        b.addEventListener("click", function () {
+          $$(".pane", caption).forEach(function (q) { q.classList.toggle("is-on", q === b); });
+          flyTo(r.panes[+b.dataset.pane]);
+        });
+      });
     }
     HB.regions.forEach(function (r, k) {
       var b = document.createElement("button");
@@ -476,7 +519,7 @@
     if (window.matchMedia && window.matchMedia("(pointer: coarse)").matches) $("[data-viewer-hint]", root).textContent = "Two fingers to move and zoom, or use the buttons";
     stage.addEventListener("pointerdown", function (e) { if (e.pointerType === "touch") stage.classList.remove("is-active"); });
     window.addEventListener("resize", resize);
-    window.HBViewer = { state: function () { return { z: view.z, x: view.x, y: view.y, id: region && region.id, loaded: Object.keys(tiles).filter(function (k) { return tiles[k].ok; }).length }; }, zoomAt: zoomAt };
+    window.HBViewer = { state: function () { return { z: view.z, x: view.x, y: view.y, id: region && region.id, hilite: hilite, loaded: Object.keys(tiles).filter(function (k) { return tiles[k].ok; }).length }; }, zoomAt: zoomAt };
     var started = false;
     function start() { if (!started) { started = true; show(HB.regions[0]); } }
     if ("IntersectionObserver" in window) {

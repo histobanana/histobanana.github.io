@@ -3887,11 +3887,11 @@
   {
    "id": "report_b",
    "title": "Region generated from a report summary, 8,192 x 8,192 px at 0.5 um/px",
-   "width": 2048,
-   "height": 2048,
-   "levels": 2,
+   "width": 8192,
+   "height": 8192,
+   "levels": 4,
    "tile": 512,
-   "mpp": 2.0,
+   "mpp": 0.5,
    "full_px": [
     8192,
     8192
@@ -3901,7 +3901,50 @@
    "organ": "lung",
    "full": "assets/gen/report/report_b_full.webp",
    "detail": "assets/gen/report/report_b_detail.webp",
-   "note": "The summary conditions all three levels (8, 2 and 0.5 \u00b5m/px). The finest level reads the 2 \u00b5m/px picture through a coarser 16\u00d7 guide and uses text guidance 2, so it draws more of the cells itself and follows the text more closely. On the paper\u2019s test of 150 reports this recipe raises the TITAN report\u2013region similarity from .30 to .35 (real regions .44)."
+   "note": "The summary conditions all three levels (8, 2 and 0.5 \u00b5m/px). The finest level reads the 2 \u00b5m/px picture through a coarser 16\u00d7 guide and uses text guidance 2, so it draws more of the cells itself and follows the text more closely. On the paper\u2019s test of 150 reports this recipe raises the TITAN report\u2013region similarity from .30 to .35 (real regions .44).",
+   "panes": [
+    {
+     "id": "F1",
+     "finding": "organ: lung",
+     "phrase": "Lung superior left upper lobe resection",
+     "scorer": "ignite",
+     "score": 0.142,
+     "threshold": 0.062,
+     "x": 5888,
+     "y": 1536,
+     "side": 512,
+     "px": 512,
+     "score_text": "alveolar tissue probability, our canvas model (IGNITE lung tissue task): 0.142 here; best window of the non-lung reports 0.062 (needed +0.05); whole-region mean +0.003. 256 \u00b5m across.",
+     "img": "assets/gen/report/report_b_pane_0.webp"
+    }
+   ],
+   "unexpressed": [
+    {
+     "phrase": "squamous cell carcinoma",
+     "reason": "not visibly expressed (tumor epithelium + keratinization probability, our canvas model (IGNITE lung tissue task): best window 0.997, the lung adenocarcinoma reports reach 0.994, needed +0.05; whole-region mean +0.303)"
+    },
+    {
+     "phrase": "Grade 3",
+     "reason": "not visibly expressed (TITAN similarity to \u201cpoorly differentiated squamous cell carcinoma\u201d (evaluation-only scorer): best window 0.527, all four other reports reach 0.584, needed +0.03; whole-region mean +0.005)"
+    },
+    {
+     "phrase": "subpleural, with focal pleural invasion",
+     "reason": "not visibly expressed (TITAN similarity to \u201csquamous cell carcinoma invading the visceral pleura\u201d (evaluation-only scorer): best window 0.529, all four other reports reach 0.528, needed +0.03; whole-region mean +0.064)"
+    },
+    {
+     "phrase": "4.0 x 3.2 x 2.5 cm",
+     "reason": "tumour size exceeds the 4.1 mm region"
+    },
+    {
+     "phrase": "VVG confirms pleural involvement",
+     "reason": "elastic (VVG) stain, not an H&E feature"
+    },
+    {
+     "phrase": "superior left upper lobe",
+     "reason": "anatomical location, not visible in a 4.1 mm field"
+    }
+   ],
+   "pane_rule": "Each pane is a native 0.5 \u00b5m/px window of the generated region. Every finding of the summary is mapped to a score: a class of our own canvas model\u2019s lung tissue segmentation or, where our model has no such class, TITAN image\u2013text similarity (an outside pathology model, used only to pick and score). The pane is the highest-scoring window (at least 80 % tissue, at least 512 \u00b5m from earlier panes). It is shown only if it beats, by a fixed margin, the best window of regions generated with the same recipe and seed from other reports (non-lung reports for the organ, lung adenocarcinoma reports for squamous, all four otherwise). The rule was amended after a first readout against prompt-free regions, which already look like lung carcinoma and so could not test the report. Click a pane to see it on the region."
   },
   {
    "id": "report_a",
@@ -3920,7 +3963,8 @@
    "organ": "lung",
    "full": "assets/gen/report/report_a_full.webp",
    "detail": "assets/gen/report/report_a_detail.webp",
-   "note": "This region was made with the paper\u2019s report recipe (finest level at the 4\u00d7 guide, no text guidance)."
+   "note": "This region was made with the paper\u2019s report recipe (finest level at the 4\u00d7 guide, no text guidance).",
+   "panes_note": "No zoom-in panes for this region: only a downsampled copy of it exists."
   }
  ],
  "teaser": {
