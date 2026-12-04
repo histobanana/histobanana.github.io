@@ -410,14 +410,15 @@
       region = r; resize(); fit(); minZ = view.z * 0.9; draw();
       $$(".viewer-thumb", thumbs).forEach(function (b) { b.classList.toggle("is-active", b.dataset.id === r.id); b.setAttribute("aria-selected", String(b.dataset.id === r.id)); });
       var full = r.full_px[0].toLocaleString("en-US") + " × " + r.full_px[1].toLocaleString("en-US") + " px at 0.5 µm/px";
-      var txt = "<strong>" + r.title.replace(/ x /g, " × ").replace(/um/g, "µm") + ".</strong> ";
+      var txt = "<strong>" + r.title.replace(/ x /g, " × ").replace(/\bum\//g, "µm/") + ".</strong> ";
       if (r.report) {
-        txt += "Shown at " + r.mpp.toFixed(1) + " µm/px, the size of the copy at hand, with a detail at full resolution. The whole region was conditioned on the summary below, as in the report-to-region figure of the paper.";
+        txt += "Shown at " + r.mpp.toFixed(1) + " µm/px (the whole region, downsampled), with a detail at full resolution. The whole region was conditioned on the summary below." + (r.note ? " " + r.note : "");
         txt += '<div class="report-box"><div><span class="prompt-label">Report summary (conditioning text)</span><blockquote></blockquote></div><figure style="margin:0"><img src="' + r.detail + '" alt="Detail of the generated region at 0.5 µm/px" loading="lazy"><figcaption class="muted" style="font-size:.74rem;margin-top:4px">detail, 448 µm across</figcaption></figure></div>';
       } else if (r.id.indexOf("slide") === 0) {
-        txt += "Generated at " + full + "; shown here up to " + r.mpp.toFixed(1) + " µm/px to keep the page small. No prompt was given: the model drew the tissue itself";
+        txt += "Generated at " + full + (r.mpp > 0.51 ? "; shown here up to " + r.mpp.toFixed(1) + " µm/px to keep the page small" : "; zoom in to full resolution") + ". No prompt was given: the model drew the tissue itself";
         txt += r.read ? "; a medical vision-language model (MedGemma-4B) reads it as " + r.read.organ + ", " + r.read.diagnosis + "." : ".";
-      } else txt += "Shown at full resolution. No prompt was given; the layout comes from the coarse level of the cascade.";
+        if (r.note) txt += " " + r.note;
+      } else txt += "Shown at full resolution. No prompt was given; the layout comes from the coarse level of the cascade." + (r.note ? " " + r.note : "");
       caption.innerHTML = txt;
       if (r.report) $("blockquote", caption).textContent = r.report;
     }

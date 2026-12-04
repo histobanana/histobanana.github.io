@@ -3836,67 +3836,62 @@
     8192,
     8192
    ],
-   "read": null
+   "read": null,
+   "note": "Three levels at 8, 2 and 0.5 \u00b5m/px, each guided by the level above at 4\u00d7. The finest level uses the current unconditional weights (the paper\u2019s patch level mixed 0.8 : 0.2 with a short fine-tune of it), and a hue anchor evens out slow stain drift after generation. Picked by a fixed rule from the 32 regions of this size generated for the benchmark: tissue on 15\u201370 % of the area, no blocky edges, then the most even stain."
   },
   {
    "id": "slide_two",
    "title": "Unconditional whole slide inside the tissue outline of a held-out slide",
-   "width": 5912,
-   "height": 6144,
-   "levels": 4,
+   "width": 29398,
+   "height": 30550,
+   "levels": 6,
    "tile": 512,
-   "mpp": 2.4862,
+   "mpp": 0.5,
    "full_px": [
     29398,
     30550
    ],
-   "read": {
-    "organ": "lung",
-    "diagnosis": "adenocarcinoma"
-   }
+   "read": null,
+   "note": "The 8 \u00b5m/px layout inside the outline is that of the earlier version of this slide; the 2 and 0.5 \u00b5m/px levels were generated again with the current unconditional recipe (patch level mixed 0.8 : 0.2 with its fine-tune, 4\u00d7 guide, hue anchor after generation)."
   },
   {
    "id": "slide_elong",
    "title": "Unconditional whole slide inside the tissue outline of a held-out slide",
-   "width": 6144,
-   "height": 4166,
-   "levels": 4,
+   "width": 24052,
+   "height": 16308,
+   "levels": 6,
    "tile": 512,
-   "mpp": 1.9574,
+   "mpp": 0.5,
    "full_px": [
     24052,
     16308
    ],
-   "read": {
-    "organ": "lung",
-    "diagnosis": "adenocarcinoma"
-   }
+   "read": null,
+   "note": "The 8 \u00b5m/px layout inside the outline is that of the earlier version of this slide; the 2 and 0.5 \u00b5m/px levels were generated again with the current unconditional recipe (patch level mixed 0.8 : 0.2 with its fine-tune, 4\u00d7 guide, hue anchor after generation)."
   },
   {
    "id": "slide_compact",
    "title": "Unconditional whole slide inside the tissue outline of a held-out slide",
-   "width": 3455,
-   "height": 6144,
-   "levels": 4,
+   "width": 16362,
+   "height": 29098,
+   "levels": 6,
    "tile": 512,
-   "mpp": 2.368,
+   "mpp": 0.5,
    "full_px": [
     16362,
     29098
    ],
-   "read": {
-    "organ": "liver",
-    "diagnosis": "hepatocellular carcinoma"
-   }
+   "read": null,
+   "note": "The 8 \u00b5m/px layout inside the outline is that of the earlier version of this slide; the 2 and 0.5 \u00b5m/px levels were generated again with the current unconditional recipe (patch level mixed 0.8 : 0.2 with its fine-tune, 4\u00d7 guide, hue anchor after generation)."
   },
   {
    "id": "report_b",
    "title": "Region generated from a report summary, 8,192 x 8,192 px at 0.5 um/px",
-   "width": 896,
-   "height": 896,
-   "levels": 1,
+   "width": 2048,
+   "height": 2048,
+   "levels": 2,
    "tile": 512,
-   "mpp": 4.5714,
+   "mpp": 2.0,
    "full_px": [
     8192,
     8192
@@ -3905,7 +3900,8 @@
    "report": "Lung superior left upper lobe resection shows Grade 3 squamous cell carcinoma, 4.0 x 3.2 x 2.5 cm, subpleural, with focal pleural invasion; VVG confirms pleural involvement.",
    "organ": "lung",
    "full": "assets/gen/report/report_b_full.webp",
-   "detail": "assets/gen/report/report_b_detail.webp"
+   "detail": "assets/gen/report/report_b_detail.webp",
+   "note": "The summary conditions all three levels (8, 2 and 0.5 \u00b5m/px). The finest level reads the 2 \u00b5m/px picture through a coarser 16\u00d7 guide and uses text guidance 2, so it draws more of the cells itself and follows the text more closely. On the paper\u2019s test of 150 reports this recipe raises the TITAN report\u2013region similarity from .30 to .35 (real regions .44)."
   },
   {
    "id": "report_a",
@@ -3923,7 +3919,8 @@
    "report": "Basaloid squamous cell carcinoma in left and right upper lobe lung tissues, 1.4 cm and 1.1 cm, respectively; resection margins negative; lymph nodes negative for malignancy.",
    "organ": "lung",
    "full": "assets/gen/report/report_a_full.webp",
-   "detail": "assets/gen/report/report_a_detail.webp"
+   "detail": "assets/gen/report/report_a_detail.webp",
+   "note": "This region was made with the paper\u2019s report recipe (finest level at the 4\u00d7 guide, no text guidance)."
   }
  ],
  "teaser": {
@@ -3934,42 +3931,42 @@
    ],
    "frames": [
     {
-     "side": 4096,
-     "y": 3936,
-     "x": 3936
+     "side": 5120,
+     "y": 1632,
+     "x": 992
     },
     {
-     "side": 2048,
-     "y": 5216,
-     "x": 4448
+     "side": 2560,
+     "y": 4192,
+     "x": 3552
     },
     {
-     "side": 512,
-     "y": 5984,
-     "x": 5216
+     "side": 1280,
+     "y": 4832,
+     "x": 4192
     }
    ]
   },
   "slide_two": {
    "full": [
-    5912,
-    6144
+    29398,
+    30550
    ],
    "frames": [
     {
-     "side": 5912,
-     "y": 232,
+     "side": 29398,
+     "y": 1154,
      "x": 0
     },
     {
-     "side": 2048,
-     "y": 2456,
-     "x": 408
+     "side": 10184,
+     "y": 12213,
+     "x": 2029
     },
     {
-     "side": 512,
-     "y": 3224,
-     "x": 1176
+     "side": 2546,
+     "y": 16032,
+     "x": 5848
     }
    ]
   }

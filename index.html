@@ -295,7 +295,7 @@
         <div class="section-heading">
           <p class="section-kicker">Region model · up to whole slides</p>
           <h2>Large regions</h2>
-          <p>Generated regions in a viewer: without a prompt, inside a tissue outline, and from a report summary. Drag to pan; scroll, pinch or use the buttons to zoom. Nothing here is a real slide: the whole-slide examples only borrow the tissue outline of a held-out slide.</p>
+          <p>Generated regions in a viewer: without a prompt, inside a tissue outline, and from a report summary. Drag to pan; scroll, pinch or use the buttons to zoom. Nothing here is a real slide: the whole-slide examples only borrow the tissue outline of a held-out slide. The regions use our current region recipes, adopted after the paper and described under each one; the benchmark table further down reports the paper's recipe.</p>
         </div>
         <div class="viewer-shell" data-viewer>
           <div class="viewer-thumbs" data-viewer-thumbs role="tablist" aria-label="Generated region"></div>
@@ -532,7 +532,7 @@
         <div class="benchmark-comparison">
           <div class="comparison-heading">
             <h3>Patch generation on PanHE</h3>
-            <p>PanHE holds 50k patches at 0.5 µm/px from 1,379 held-out patients and 112 organs. Each text-conditioned image is generated from the prompt of one PanHE patch; distances use 10k images per side. H1-FD is the Fréchet distance in H-optimus-1 features, a pathology foundation model that no generator here uses. Organ and diagnosis adherence are normalised so that 0 is chance and 1 is real data.</p>
+            <p>PanHE holds 50k patches at 0.5 µm/px from 1,379 held-out patients, spanning 112 organ and site labels. Each text-conditioned image is generated from the prompt of one PanHE patch; distances use 10k images per side. H1-FD is the Fréchet distance in H-optimus-1 features, a pathology foundation model that no generator here uses. Organ and diagnosis adherence are normalised so that 0 is chance and 1 is real data.</p>
           </div>
           <div class="result-table-wrap" role="region" aria-label="Text-conditioned and unconditional generation on PanHE" tabindex="0">
             <table class="result-table num-table">
