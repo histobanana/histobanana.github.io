@@ -3837,7 +3837,7 @@
     8192
    ],
    "read": null,
-   "note": "Three levels at 8, 2 and 0.5 \u00b5m/px, each guided by the level above at 4\u00d7. The finest level uses the current unconditional weights (the paper\u2019s patch level mixed 0.8 : 0.2 with a short fine-tune of it), and a hue anchor evens out slow stain drift after generation. Picked by a fixed rule from the 32 regions of this size generated for the benchmark: tissue on 15\u201370 % of the area, no blocky edges, then the most even stain."
+   "note": "Three levels at 8, 2 and 0.5 \u00b5m/px, each guided by the level above at 4\u00d7. The finest level is the patch level adopted on 8 December 2026 (the paper\u2019s patch level fine-tuned to add detail when the picture above it is soft), and a hue anchor evens out slow stain drift after generation. Picked by a fixed rule from the 32 regions of this size generated for the benchmark: tissue on 15\u201370 % of the area, no blocky edges, then the most even stain."
   },
   {
    "id": "slide_two",
@@ -3852,7 +3852,7 @@
     30550
    ],
    "read": null,
-   "note": "The 8 \u00b5m/px layout inside the outline is that of the earlier version of this slide; the 2 and 0.5 \u00b5m/px levels were generated again with the current unconditional recipe (patch level mixed 0.8 : 0.2 with its fine-tune, 4\u00d7 guide, hue anchor after generation)."
+   "note": "The 8 \u00b5m/px layout inside the outline is that of the earlier version of this slide; the 2 and 0.5 \u00b5m/px levels were generated again with the current unconditional recipe (the patch level adopted on 8 December 2026, 4\u00d7 guide, hue anchor after generation)."
   },
   {
    "id": "slide_elong",
@@ -3867,7 +3867,7 @@
     16308
    ],
    "read": null,
-   "note": "The 8 \u00b5m/px layout inside the outline is that of the earlier version of this slide; the 2 and 0.5 \u00b5m/px levels were generated again with the current unconditional recipe (patch level mixed 0.8 : 0.2 with its fine-tune, 4\u00d7 guide, hue anchor after generation)."
+   "note": "The 8 \u00b5m/px layout inside the outline is that of the earlier version of this slide; the 2 and 0.5 \u00b5m/px levels were generated again with the current unconditional recipe (the patch level adopted on 8 December 2026, 4\u00d7 guide, hue anchor after generation)."
   },
   {
    "id": "slide_compact",
@@ -3882,7 +3882,7 @@
     29098
    ],
    "read": null,
-   "note": "The 8 \u00b5m/px layout inside the outline is that of the earlier version of this slide; the 2 and 0.5 \u00b5m/px levels were generated again with the current unconditional recipe (patch level mixed 0.8 : 0.2 with its fine-tune, 4\u00d7 guide, hue anchor after generation)."
+   "note": "The 8 \u00b5m/px layout inside the outline is that of the earlier version of this slide; the 2 and 0.5 \u00b5m/px levels were generated again with the current unconditional recipe (the patch level adopted on 8 December 2026, 4\u00d7 guide, hue anchor after generation)."
   },
   {
    "id": "report_b",
@@ -3901,7 +3901,7 @@
    "organ": "lung",
    "full": "assets/gen/report/report_b_full.webp",
    "detail": "assets/gen/report/report_b_detail.webp",
-   "note": "The summary conditions all three levels (8, 2 and 0.5 \u00b5m/px). The finest level reads the 2 \u00b5m/px picture through a coarser 16\u00d7 guide and uses text guidance 2, so it draws more of the cells itself and follows the text more closely. On the paper\u2019s test of 150 reports this recipe raises the TITAN report\u2013region similarity from .30 to .35 (real regions .44)."
+   "note": "The summary conditions all three levels (8, 2 and 0.5 \u00b5m/px). The finest level, the patch level adopted on 8 December 2026, reads the 2 \u00b5m/px picture through a coarser 16\u00d7 guide and uses text guidance 2, so it draws more of the cells itself and follows the text more closely. With the paper\u2019s patch level, this guide and guidance raise the TITAN report\u2013region similarity on the paper\u2019s test of 150 reports from .30 to .35 (real regions .44)."
   },
   {
    "id": "report_a",
