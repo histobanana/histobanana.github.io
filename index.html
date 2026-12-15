@@ -5,7 +5,7 @@
 <meta property="og:type" content="video.other">
 <meta property="og:site_name" content="HistoBanana">
 <meta property="og:title" content="HistoBanana">
-<meta property="og:description" content="HistoBanana is a one-step pixel-space H&amp;E generator trained from scratch, without a VAE or a pathology foundation model, that is also instruction-tuned to segment, grade and detect.">
+<meta property="og:description" content="HistoBanana is a one-step pixel-space H&amp;E model trained from scratch, without a VAE or a pathology foundation model, whose weights both generate H&amp;E and segment, grade and detect.">
 <meta property="og:url" content="https://histobanana.github.io/">
 <meta property="og:image" content="https://histobanana.github.io/assets/video/explainer-poster.jpg">
 <meta property="og:image:width" content="1920">
@@ -18,7 +18,7 @@
 <meta property="og:video:height" content="1080">
 <meta name="twitter:card" content="player">
 <meta name="twitter:title" content="HistoBanana">
-<meta name="twitter:description" content="HistoBanana is a one-step pixel-space H&amp;E generator trained from scratch, without a VAE or a pathology foundation model, that is also instruction-tuned to segment, grade and detect.">
+<meta name="twitter:description" content="HistoBanana is a one-step pixel-space H&amp;E model trained from scratch, without a VAE or a pathology foundation model, whose weights both generate H&amp;E and segment, grade and detect.">
 <meta name="twitter:image" content="https://histobanana.github.io/assets/video/explainer-poster.jpg">
 <meta name="twitter:player" content="https://histobanana.github.io/assets/video/player.html">
 <meta name="twitter:player:width" content="1280">
@@ -28,7 +28,7 @@
 
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="HistoBanana is a one-step pixel-space H&amp;E generator trained from scratch, without a VAE or a pathology foundation model, that is also instruction-tuned to segment, grade and detect.">
+  <meta name="description" content="HistoBanana is a one-step pixel-space H&amp;E model trained from scratch, without a VAE or a pathology foundation model, whose weights both generate H&amp;E and segment, grade and detect.">
   <meta name="theme-color" content="#ffca28">
   <title>HistoBanana</title>
   <link rel="icon" href="assets/img/banana-icon.png">
@@ -75,7 +75,7 @@
           <div class="eyebrow"><span class="eyebrow-dot"></span> Under double-blind review · 2026</div>
           <h1><span class="title-a">Histo</span><span class="title-b">Banana</span></h1>
           <p class="subtitle">One-Step H&amp;E Pixel Generators Are General Pathology Learners</p>
-          <p class="claim">A text-to-image generator of H&amp;E histology that works directly on pixels, samples in one network evaluation and uses no VAE and no pathology foundation model. Instruction-tuned on tasks posed as images, the same network learns to segment, grade and detect.</p>
+          <p class="claim">A text-to-image generator of H&amp;E histology that works directly on pixels, samples in one network evaluation and uses no VAE and no pathology foundation model. Trained with tasks posed as images in both of its training stages, one set of weights generates H&amp;E and also segments, grades and detects.</p>
           <p class="authors">Anonymous authors — under review</p>
           <div class="publication-links" aria-label="Project resources">
             <span class="button button-muted" aria-disabled="true">
@@ -124,7 +124,7 @@
               </div>
               <div class="tk-instruction" data-tk-text></div>
             </div>
-            <figcaption><strong>Tasks as images</strong> the tuned model paints its answer next to the input</figcaption>
+            <figcaption><strong>Tasks as images</strong> the model paints its answer next to the input</figcaption>
           </figure>
           <figure class="teaser-tile" data-tile="report">
             <div class="tile-stage">
@@ -147,7 +147,7 @@
         <div class="section-heading">
           <p class="section-kicker">Explainer · 107 seconds, no sound</p>
           <h2>Video overview</h2>
-          <p>Motivation, approach and results in sixteen shots. All numbers are from the main tables of the paper.</p>
+          <p>Motivation, approach and results in sixteen shots.</p>
         </div>
         <div class="video-shell">
           <video controls muted playsinline preload="metadata" poster="assets/video/explainer-poster.jpg" width="1920" height="1080" aria-label="Explainer video of HistoBanana: motivation, approach and results, without sound">
@@ -164,13 +164,13 @@
         <p class="section-kicker">The paper in one paragraph</p>
         <h2>Abstract</h2>
         <p class="lead">
-          Generative models of hematoxylin and eosin (H&amp;E) histology have advanced rapidly with latent diffusion and pathology foundation models (FMs). However, their reliance on pretrained latent spaces for generation and FM embeddings for conditioning can propagate the biases of the underlying models, potentially limiting image fidelity and diversity. We train HistoBanana, a one-step pixel-space text-to-image generator, from scratch on public H&amp;E images, with no variational autoencoder or FM. Our results indicate that neither is needed: on held-out patients, HistoBanana sets the state of the art in text-to-image generation, achieving a 22% lower Fréchet distance in H-optimus-1 feature space than the strongest prior model, MuPaD (286 vs. 369). Because sampling takes a single step, the model can be run autoregressively to generate realistic regions of any size, unconditionally or guided by a low-resolution view or a text report, up to whole slides, about five times faster than BigCell. Instruction-tuned on tasks expressed as images, it learns to segment, grade and detect, and its samples serve as synthetic training data for few-shot classification. Our results show that pixel-based generative pretraining delivers state-of-the-art H&amp;E generation without FMs and transfers beyond realistic image generation.
+          Generative models of haematoxylin and eosin (H&amp;E) histology have advanced rapidly with latent diffusion and pathology foundation models (FMs). However, their reliance on pretrained latent spaces for generation and FM embeddings for conditioning can propagate the biases of the underlying models, potentially limiting image fidelity and diversity. We train HistoBanana-Gen, a one-step pixel-space text-to-image generator, from scratch on public H&amp;E images, with no variational autoencoder or FM. Our results indicate that neither is needed: on held-out patients, HistoBanana-Gen sets the state of the art in text-to-image generation. Its Fréchet distance in the feature space of H-optimus-1, an FM unseen in training, is 22% lower than that of the strongest prior model, MuPaD (286 vs. 369). Because sampling takes a single step, the model can be run autoregressively to generate realistic regions of any size, up to whole slides, about five times faster than BigCell. Regions can be generated unconditionally or guided by a low-resolution view or a pathology report. Trained with tasks posed as images inside both of its training stages, one set of weights, HistoBanana, segments, grades and detects while it still generates better than every prior model we compare (H1-FD 338 vs. 369). In a FLAN-style test, a task family held out of training can transfer when its instruction names a class the model was trained on. Samples of HistoBanana-Gen also serve as synthetic training data for few-shot classification. Together, these results show that pixel-based generative pretraining delivers state-of-the-art H&amp;E generation without FMs and transfers beyond realistic image generation.
         </p>
         <div class="stat-row" aria-label="Numbers from the paper">
           <div class="stat"><strong>1</strong><span>network evaluation per patch</span></div>
-          <div class="stat"><strong>5.35</strong><span>FID on PanHE · real control 5.39</span></div>
-          <div class="stat"><strong>286</strong><span>H1-FD · best prior model 369</span></div>
-          <div class="stat"><strong>9</strong><span>task families, one set of weights</span></div>
+          <div class="stat"><strong>5.35</strong><span>FID on PanHE, HistoBanana-Gen · real control 5.39</span></div>
+          <div class="stat"><strong>286</strong><span>H1-FD, HistoBanana-Gen · best prior model 369</span></div>
+          <div class="stat"><strong>9</strong><span>task families, HistoBanana · the same weights generate (H1-FD 338)</span></div>
         </div>
       </div>
     </section>
@@ -183,7 +183,7 @@
           <h2>Method overview</h2>
         </div>
 
-        <div class="mv-hero" role="img" aria-label="HistoBanana turns a text prompt and known pixels into a 224 pixel patch in one step. The region model and HistoBanana-Instruct both start from it.">
+        <div class="mv-hero" role="img" aria-label="HistoBanana turns a text prompt and known pixels into a 224 pixel patch in one step; the region model builds on the generation-only HistoBanana-Gen, and HistoBanana also paints the answers to tasks.">
           <div class="mv-in"><span class="mv-chip">text prompt</span><span class="mv-chip">known pixels</span></div>
           <i class="mv-arr" aria-hidden="true"></i>
           <div class="mv-core"><strong>HistoBanana</strong><span>one step · pixels</span></div>
@@ -235,7 +235,7 @@
               <div class="mv-frame"><span class="mv-tag">canvas · one step</span><div class="mv-row"><span class="mv-pair"><img class="mv-t" src="assets/tasks/pannuke/00_he.webp" alt="" loading="lazy"><img class="mv-t is-out" src="assets/method/pannuke_answer.png" alt="" loading="lazy"></span></div></div>
               <div class="mv-frame mv-grow"><span class="mv-tag">answers</span><div class="mv-row mv-sw"><figure class="mv-node"><img class="mv-t" src="assets/method/beetle_answer.png" alt="" loading="lazy"><figcaption>classes</figcaption></figure><figure class="mv-node"><img class="mv-t" src="assets/method/inst_pannuke_answer.png" alt="" loading="lazy"><figcaption>instances</figcaption></figure><figure class="mv-node"><img class="mv-t" src="assets/method/det_pannuke_answer.png" alt="" loading="lazy"><figcaption>cells</figcaption></figure><figure class="mv-node"><img class="mv-t" src="assets/method/panda_r_answer.png" alt="" loading="lazy"><figcaption>one label</figcaption></figure></div></div>
             </div>
-            <details><summary>Details</summary><p>Input and answer sit side by side on a canvas of 224 × 448 px. The input half is given as known pixels, the instruction names the classes, and the model paints the answer half in one step: one colour per class, interior and boundary for nucleus instances, a disc per cell, the whole frame in the class colour for classification, a dot per structure for TLS. Each painted pixel is read back as the class with the nearest colour. Instruction tuning on 43 tasks in nine families from 19 datasets gives HistoBanana-Instruct; it is used for tasks only, and the canvas adds no parameters.</p></details>
+            <details><summary>Details</summary><p>Input and answer sit side by side on a canvas of 224 × 448 px. The input half is given as known pixels, the instruction names the classes, and the model paints the answer half in one step: one colour per class, interior and boundary for nucleus instances, a disc per cell, the whole frame in the class colour for classification, a dot per structure for TLS. Each painted pixel is read back as the class with the nearest colour. HistoBanana learns 43 tasks in nine families from 19 datasets, plus cell types and 2 µm/px versions of nine segmentation sets, inside both training stages: task canvases are 30% of the Stage-1 examples, and every Stage-2 update trains 48 canvases per GPU next to 16 prompts. The same weights still generate. Instruction-tuning HistoBanana-Gen on task canvases alone (HistoBanana-Instruct) removes its ability to generate (FID 156.6). The canvas adds no parameters.</p></details>
           </article>
         </div>
         <p class="mv-foot">Pictures in the diagrams are model outputs or public test images.</p>
@@ -246,9 +246,9 @@
     <section class="section section-soft" id="generation">
       <div class="container">
         <div class="section-heading">
-          <p class="section-kicker">HistoBanana · patches</p>
+          <p class="section-kicker">HistoBanana-Gen · patches</p>
           <h2>Image generation</h2>
-          <p>Pick a prompt. Each one is shown with its first eight random seeds, in order, with none removed. Every patch is 224 px and took one network evaluation.</p>
+          <p>Pick a prompt. Each one is shown with its first eight samples, in order, with none removed. Every patch is 224 px and took one network evaluation.</p>
         </div>
         <div class="t2i" data-t2i>
           <div class="task-tabs" role="tablist" aria-label="Prompt group">
@@ -267,7 +267,7 @@
 
         <div class="sub-heading">
           <h3>Browse by control</h3>
-          <p>One field of the prompt changes per line; the other fields stay fixed. Fixed seeds, none removed. Prompts can also carry slide notes, pathology fields (stage, grade, morphology) and patch captions; each is shown with and without the extra text, on the same seeds. Besides text, the generator accepts known pixels, and the region model gives every window a summary of its surroundings and accepts a coarse view, a tissue outline or a report summary (see Large regions).</p>
+          <p>One field of the prompt changes per line; the other fields stay fixed. Fixed noise, none removed. Prompts can also carry slide notes, pathology fields (stage, grade, morphology) and patch captions; each is shown with and without the extra text, from the same noise. Besides text, the generator accepts known pixels, and the region model gives every window a summary of its surroundings and accepts a coarse view, a tissue outline or a report summary (see Large regions).</p>
         </div>
         <div class="t2i controls" data-controls>
           <div class="task-tabs" role="tablist" aria-label="Control" data-ctl-tabs></div>
@@ -282,8 +282,8 @@
 
         <div class="figure-row">
           <figure class="wide-paper-figure">
-            <img src="assets/fig/t2i_compute.webp" alt="Scatter plots of FID and H1-FD against GFLOPs per image for HistoBanana and five baselines" loading="lazy" width="2000" height="1044">
-            <figcaption><strong>Quality against inference compute on PanHE.</strong> FID and H1-FD against GFLOPs per image. HistoBanana (star) uses one network evaluation, no VAE and no pathology foundation model.</figcaption>
+            <img src="assets/fig/t2i_compute.webp" alt="Scatter plots of FID and H1-FD against GFLOPs per image for HistoBanana-Gen, HistoBanana and five baselines" loading="lazy" width="2000" height="1044">
+            <figcaption><strong>Quality against inference compute on PanHE.</strong> FID and H1-FD against GFLOPs per image. HistoBanana-Gen (ours, star) uses one network evaluation, no VAE and no pathology foundation model. Open triangle: HistoBanana, the same network trained with tasks, at the same compute; the inset in (a) enlarges the two markers.</figcaption>
           </figure>
         </div>
       </div>
@@ -295,7 +295,7 @@
         <div class="section-heading">
           <p class="section-kicker">Region model · up to whole slides</p>
           <h2>Large regions</h2>
-          <p>Generated regions in a viewer: without a prompt, inside a tissue outline, and from a report summary. Drag to pan; scroll, pinch or use the buttons to zoom. Nothing here is a real slide: the whole-slide examples only borrow the tissue outline of a held-out slide. The regions use our current region recipes, adopted after the paper and described under each one; the benchmark table further down reports the paper's recipe.</p>
+          <p>Generated regions in a viewer: without a prompt, inside a tissue outline, and from a report summary. Drag to pan; scroll, pinch or use the buttons to zoom. Nothing here is a real slide: the whole-slide examples only borrow the tissue outline of a held-out slide. The regions come from the region model: 8 and 2 µm/px levels as in the first version, and a patch level trained for a further 3,000 updates on curated whole-slide crops; each viewer notes how its region was made. The unconditional and report benchmarks further down use the same model; the organ-prompt table uses the first version of the region model, as in the paper.</p>
         </div>
         <div class="viewer-shell" data-viewer>
           <div class="viewer-thumbs" data-viewer-thumbs role="tablist" aria-label="Generated region"></div>
@@ -318,9 +318,9 @@
     <section class="section section-soft" id="tasks">
       <div class="container">
         <div class="section-heading">
-          <p class="section-kicker">HistoBanana-Instruct · one set of weights</p>
+          <p class="section-kicker">HistoBanana-Instruct · interactive examples</p>
           <h2>Tasks as images</h2>
-          <p>Test images, the instruction the model receives, and what it paints. Drag the divider to compare prediction and ground truth, fade the masks to see the tissue, and click a class to hide it. Scores are computed in your browser for the image on screen.</p>
+          <p>Test images, the instruction the model receives, and what it paints. Drag the divider to compare prediction and ground truth, fade the masks to see the tissue, and click a class to hide it. Scores are computed in your browser for the image on screen. These examples were painted by HistoBanana-Instruct, the instruction-tuned model; the paper's task results now come from HistoBanana, which also generates (see Results).</p>
         </div>
 
         <div class="task-demo" data-explorer>
@@ -376,7 +376,7 @@
         <div class="tls-block" data-tls>
           <div class="sub-heading">
             <h3>TLS detection on whole slides</h3>
-            <p>Tertiary lymphoid structures (TLS) are found by scanning a slide at 4 µm/px in overlapping windows; in each window the model paints a dot per structure. The dot maps of all windows are averaged and thresholded into detections. Over all 678 test slides the paper reports F1 .258 (a detection counts when it lies inside an annotated TLS); the six slides below are among the best of each cohort, so they are not typical.</p>
+            <p>Tertiary lymphoid structures (TLS) are found by scanning a slide at 4 µm/px in overlapping windows; in each window the model paints a dot per structure. The dot maps of all windows are averaged and thresholded into detections. Over all 678 test slides the paper reports F1 .258 for HistoBanana-Instruct, which painted these slides, and .452 for HistoBanana (a detection counts when it lies inside an annotated TLS); the six slides below are among the best of each cohort, so they are not typical.</p>
           </div>
           <div class="stage tls-strip">
             <span class="stage-tag">How a slide is processed</span>
@@ -427,6 +427,44 @@
               <p class="result-note" data-tls-scattertext></p>
             </div>
             <svg data-tls-scatter viewBox="0 0 340 340" role="img" aria-label="Scatter plot of detected against annotated TLS per test slide"></svg>
+          </div>
+        </div>
+
+        <div class="wsi-block" data-wsi>
+          <div class="sub-heading">
+            <h3>One whole slide, every layer</h3>
+            <p>Every prompt that fits the organ, painted over a held-out slide, next to the pathologists&rsquo; reference.</p>
+          </div>
+          <div class="task-demo wsi-shell">
+            <div class="task-tabs" role="tablist" aria-label="Slide" data-wsi-tabs></div>
+            <div class="wsi-grid">
+              <div class="wsi-main">
+                <div class="chip-list wsi-views"><button type="button" class="chip is-active" data-wsi-view="layers">Layers on H&amp;E</button><button type="button" class="chip" data-wsi-view="cmp">Prediction | reference</button></div>
+                <div class="tls-stage wsi-stage" data-wsi-stage tabindex="0" aria-label="Slide view. Use the buttons, or click and use the mouse wheel; drag to move.">
+                  <div class="viewer-controls">
+                    <button type="button" data-wsi-zoom="in" aria-label="Zoom in">+</button>
+                    <button type="button" data-wsi-zoom="out" aria-label="Zoom out">−</button>
+                    <button type="button" data-wsi-zoom="reset" aria-label="Reset view"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+                  </div>
+                  <canvas data-wsi-canvas></canvas>
+                  <span class="wsi-head" data-wsi-headL></span><span class="wsi-head wsi-head-r" data-wsi-headR hidden></span>
+                  <div class="wsi-notice" data-wsi-notice hidden></div>
+                  <div class="wsi-scale" data-wsi-scale><span></span><em></em></div>
+                </div>
+              </div>
+              <div class="wsi-side">
+                <span class="prompt-label">Prompt</span>
+                <div class="wsi-sel"><button type="button" class="ghost-button" data-wsi-prev aria-label="Previous prompt">◀</button><select data-wsi-sel aria-label="Prompt"></select><button type="button" class="ghost-button" data-wsi-next aria-label="Next prompt">▶</button><button type="button" class="chip" data-wsi-all>Show all</button></div>
+                <div class="prompt-bubble wsi-typed" data-wsi-typed></div>
+                <div class="wsi-score" data-wsi-score></div>
+                <span class="card-label">Reference (layers view)</span>
+                <div class="wsi-gts" data-wsi-gts></div>
+                <label class="check"><input type="checkbox" data-wsi-nuclei> Nuclei by type</label>
+                <label class="slider-row">Layer opacity <input type="range" min="10" max="100" value="60" data-wsi-op></label>
+                <div class="legend" data-wsi-legend></div>
+                <p class="result-note" data-wsi-note></p>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -546,18 +584,19 @@
                 <tr><th scope="row">PathLDM</th><td>65.3</td><td>758</td><td>3.70</td><td>2.3</td><td>.77 / .22</td><td>.00</td><td>.01</td><td>50.6 / 662</td><td>22,031</td></tr>
                 <tr><th scope="row">PathDiff</th><td>100.6</td><td>919</td><td>3.47</td><td>3.3</td><td>.51 / .23</td><td>.01</td><td>.02</td><td>91.4 / 760</td><td>84,911</td></tr>
                 <tr><th scope="row">UniPath</th><td>125.2</td><td>879</td><td>5.45</td><td>5.1</td><td>.24 / .51</td><td>.10</td><td>.11</td><td>–</td><td>41,389</td></tr>
-                <tr class="ours"><th scope="row">HistoBanana (ours)</th><td><strong>5.35</strong></td><td><strong>286</strong></td><td><strong>3.88</strong></td><td><strong>15.7</strong></td><td><strong>.84</strong> / <strong>.76</strong></td><td><strong>.76</strong></td><td><strong>.69</strong></td><td><strong>7.8</strong> / <strong>327</strong></td><td><strong>229</strong></td></tr>
+                <tr class="ours"><th scope="row">HistoBanana-Gen (ours)</th><td><strong>5.35</strong></td><td><strong>286</strong></td><td><strong>3.88</strong></td><td><strong>15.7</strong></td><td><strong>.84</strong> / <strong>.76</strong></td><td><strong>.76</strong></td><td><strong>.69</strong></td><td><strong>7.8</strong> / <strong>327</strong></td><td><strong>229</strong></td></tr>
+                <tr class="ours"><th scope="row">HistoBanana (ours)</th><td>6.12</td><td>338</td><td>3.76</td><td>13.3</td><td>.84 / .72</td><td>.64</td><td>.59</td><td>8.4 / 383</td><td>229</td></tr>
                 <tr class="control"><th scope="row">Real (control)</th><td>5.39</td><td>82.5</td><td>3.89</td><td>28.2</td><td>.83 / .79</td><td>1</td><td>1</td><td>5.39 / 82.5</td><td>–</td></tr>
               </tbody>
             </table>
           </div>
-          <p class="result-note">Bold: best (IS: closest to real). †Ours: random training prompts (empty prompt: FID 13.1); baselines: empty condition; UniPath needs a prompt. The real control is a disjoint set of 10k patches from 425 other held-out patients.</p>
+          <p class="result-note">Bold: best (IS: closest to real). HistoBanana-Gen: generation only; HistoBanana: one set of weights for generation and tasks. †Ours: random training prompts (HistoBanana-Gen with the empty prompt: FID 13.1); baselines: empty condition; UniPath needs a prompt. The real control is a disjoint set of 10k patches from 425 other held-out patients.</p>
         </div>
 
         <div class="benchmark-comparison">
           <div class="comparison-heading">
             <h3>Unconditional regions on LargeHE</h3>
-            <p>Kernel Inception Distance × 1000 (0 in expectation for real regions) at three levels: cells (crops at 0.5 µm/px), tissue (2 µm/px) and architecture (8 µm/px), plus one slide-encoder embedding per region. Mean of the held-out HISTAI and TCGA/GTEx sources.</p>
+            <p>Kernel Inception Distance × 1000 (0 in expectation for real regions) at three levels: cells (crops at 0.5 µm/px), tissue (2 µm/px) and architecture (8 µm/px), plus one slide-encoder embedding per region. Mean of the held-out HISTAI and TCGA/GTEx sources. Ours: the region model.</p>
           </div>
           <div class="result-table-wrap" role="region" aria-label="Unconditional regions on LargeHE" tabindex="0">
             <table class="result-table num-table">
@@ -569,7 +608,7 @@
                 <tr><th scope="row">BigCell</th><td class="txt">UNI-2h, TITAN</td><td><strong>34</strong></td><td>52</td><td>91</td><td>99</td><td>243</td><td>69</td><td>104</td><td>1.7</td></tr>
                 <tr><th scope="row">PixCell-1024</th><td class="txt">UNI-2h</td><td>84</td><td>135</td><td>158</td><td>169</td><td>232</td><td>153</td><td>170</td><td>2.5</td></tr>
                 <tr><th scope="row">CytoSyn-v2</th><td class="txt">H0-mini</td><td>214</td><td>201</td><td>224</td><td>211</td><td>405</td><td>221</td><td>235</td><td>2.4</td></tr>
-                <tr class="ours"><th scope="row">HistoBanana (ours)</th><td class="txt">none</td><td>47</td><td><strong>24</strong></td><td><strong>43</strong></td><td><strong>24</strong></td><td><strong>28</strong></td><td><strong>48</strong></td><td><strong>29</strong></td><td><strong>1.1</strong></td></tr>
+                <tr class="ours"><th scope="row">HistoBanana-Gen (ours)</th><td class="txt">none</td><td>39</td><td><strong>23</strong></td><td><strong>37</strong></td><td><strong>24</strong></td><td><strong>28</strong></td><td><strong>39</strong></td><td><strong>29</strong></td><td><strong>1.1</strong></td></tr>
               </tbody>
             </table>
           </div>
@@ -578,26 +617,176 @@
 
         <div class="benchmark-comparison">
           <div class="comparison-heading">
-            <h3>Tasks as images</h3>
-            <p>One model, HistoBanana-Instruct, against the best baseline without and with a frozen pathology foundation model. The baselines are trained on the same images and labels, most of them for one dataset or one task.</p>
+            <h3>Prompts and reports to regions on LargeHE</h3>
+            <p>The same benchmark with a text condition. With an organ prompt, each 4,096 px test square is generated from the organ of its slide and scored with the KIDs above. With a report, following BigCell’s report-to-region evaluation, an 8,192 px region is generated from a summary of a held-out TCGA patient’s report and scored by how closely slide–text encoders match it to that report. An organ prompt lowers our region KID on every source; from reports, our regions match their report above chance but trail BigCell, which reaches the level of real regions.</p>
           </div>
-          <div class="result-table-wrap" role="region" aria-label="Tasks as images" tabindex="0">
-            <table class="result-table num-table task-table">
-              <thead><tr><th scope="col">Task family</th><th scope="col">Metric ↑</th><th scope="col">FM-free baseline</th><th scope="col">Frozen-FM baseline</th><th scope="col">HistoBanana-Instruct</th></tr></thead>
+          <p class="table-label">Organ prompt, paper region cascade: KID × 1000 ↓ on 4,096 px squares</p>
+          <div class="result-table-wrap" role="region" aria-label="Organ prompt on LargeHE" tabindex="0">
+            <table class="result-table num-table compact-table">
+              <thead>
+                <tr><th scope="col">Prompt</th><th scope="col">cell ↓</th><th scope="col">tissue ↓</th><th scope="col">arch. ↓</th><th scope="col">region ↓</th></tr>
+              </thead>
               <tbody>
-                <tr><th scope="row">Segmentation, 20 sets‡</th><td class="txt">mIoU</td><td>.594 <small>SegFormer</small></td><td><strong>.603</strong> <small>UNI + decoder</small></td><td>.552</td></tr>
-                <tr><th scope="row">Gleason, PANDA</th><td class="txt">mIoU</td><td>.343 <small>ConvNeXt-V2 probe</small></td><td>.465 <small>UNI probe</small></td><td><strong>.517</strong></td></tr>
-                <tr><th scope="row">Gleason, SICAPv2</th><td class="txt">mIoU</td><td>.343 <small>ConvNeXt-V2 probe</small></td><td><strong>.420</strong> <small>UNI probe</small></td><td>.374</td></tr>
-                <tr><th scope="row">Nucleus instances, 6 sets</th><td class="txt">bPQ</td><td><strong>.677</strong> <small>HoVer-Net</small></td><td>.412 <small>UNI + decoder</small></td><td>.573</td></tr>
-                <tr><th scope="row">Cell detection, 6 sets</th><td class="txt">F1</td><td><strong>.881</strong> <small>HoVer-Net</small></td><td>.704 <small>UNI + decoder</small></td><td>.858</td></tr>
-                <tr><th scope="row">Nuclei, CoNSeP*</th><td class="txt">Dice</td><td><strong>.782</strong> <small>nnU-Net</small></td><td>.719 <small>UNI + decoder</small></td><td>.772</td></tr>
-                <tr><th scope="row">Nuclei, Kumar*</th><td class="txt">Dice</td><td>.807 <small>SegFormer</small></td><td>.788 <small>UNI + decoder</small></td><td><strong>.824</strong></td></tr>
-                <tr><th scope="row">Nuclei, Lizard*</th><td class="txt">Dice</td><td><strong>.737</strong> <small>nnU-Net</small></td><td>.551 <small>UNI + decoder</small></td><td>.685</td></tr>
-                <tr><th scope="row">TLS, 678 slides</th><td class="txt">F1</td><td>–</td><td>.140 <small>H-optimus-0 + decoder</small></td><td><strong>.258</strong></td></tr>
+                <tr class="group"><th scope="colgroup" colspan="5">HISTAI test set</th></tr>
+                <tr><th scope="row">empty</th><td><strong>49</strong></td><td><strong>24</strong></td><td><strong>28</strong></td><td>1.5</td></tr>
+                <tr class="ours"><th scope="row">organ</th><td><strong>49</strong></td><td>37</td><td>47</td><td><strong>0.87</strong></td></tr>
+                <tr class="group"><th scope="colgroup" colspan="5">TCGA/GTEx, held out</th></tr>
+                <tr><th scope="row">empty</th><td>47</td><td>37</td><td>34</td><td>1.7</td></tr>
+                <tr class="ours"><th scope="row">organ</th><td><strong>40</strong></td><td><strong>23</strong></td><td><strong>25</strong></td><td><strong>0.88</strong></td></tr>
+                <tr class="group"><th scope="colgroup" colspan="5">IDC collections</th></tr>
+                <tr><th scope="row">empty</th><td>82</td><td>35</td><td><strong>30</strong></td><td>1.7</td></tr>
+                <tr class="ours"><th scope="row">organ</th><td><strong>70</strong></td><td><strong>25</strong></td><td>34</td><td><strong>1.2</strong></td></tr>
               </tbody>
             </table>
           </div>
-          <p class="result-note">*Zero-shot: the dataset is in no training mix. ‡Dataset and scale pairs. Generation and tasks use separate weights, and no pathologist has assessed the results.</p>
+          <p class="table-label">Report to region: 150 held-out TCGA patients, 8,192 px regions</p>
+          <div class="result-table-wrap" role="region" aria-label="Report to region" tabindex="0">
+            <table class="result-table num-table">
+              <thead>
+                <tr><th scope="col" rowspan="2">Method</th><th scope="colgroup" colspan="3">TITAN</th><th scope="colgroup" colspan="3">PRISM</th><th scope="col" rowspan="2">Tissue share</th></tr>
+                <tr><th scope="col">sim. ↑ / pairs ↓</th><th scope="col">R@1 ↑</th><th scope="col">R@5 ↑</th><th scope="col">sim. ↑ / pairs ↓</th><th scope="col">R@1 ↑</th><th scope="col">R@5 ↑</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">BigCell</th><td><strong>.433</strong> / .115</td><td><strong>.113</strong></td><td><strong>.320</strong></td><td><strong>.220</strong> / .140</td><td>.020</td><td><strong>.147</strong></td><td>.44</td></tr>
+                <tr class="ours"><th scope="row">HistoBanana-Gen (ours)</th><td>.311 / .113</td><td>.040</td><td>.180</td><td>.160 / .119</td><td><strong>.027</strong></td><td>.107</td><td><strong>.60</strong></td></tr>
+                <tr class="control"><th scope="row">Real (control)</th><td>.438 / .119</td><td>.127</td><td>.373</td><td>.275 / .174</td><td>.013</td><td>.107</td><td>.88</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="result-note">Numbers from the paper. The organ-prompt table and the comparison given the real region use the first version of the region model; the report table uses the current one. Organ prompt: bold is the better of the two prompts; no baseline takes an organ prompt. Given the real region instead of text (first version of the region model), BigCell (from UNI-2h features of every tile at full resolution) reconstructs cells more closely than ours (from the region at 8 µm/px): cell KID 5.3–10 against 22–65, but architecture KID 4.8–7.4 against 0.6–1.5. Reports: sim. is the cosine between each region and its own report, pairs between non-matching ones; R@k is report-to-region retrieval among the 150 regions (chance R@1 .007); bold is the better generator. TITAN partly favours BigCell, whose report route is built on TITAN text tokens, but BigCell also leads under PRISM. Tissue share: mean fraction of tissue pixels per region; many BigCell regions are mostly glass, which may lower its scores, and it leads regardless. See a region generated from a report in the viewer: <a href="#regions" data-open-region="report_a">first version</a> or <a href="#regions" data-open-region="report_b">current region model</a>.</p>
+        </div>
+
+        <div class="benchmark-comparison">
+          <div class="comparison-heading">
+            <h3>Tasks as images</h3>
+            <p>One set of weights, HistoBanana, which also generates, against the best baseline without and with a frozen pathology foundation model. The baselines are trained on the same images and labels, most of them for one dataset or one task.</p>
+          </div>
+          <div class="result-table-wrap" role="region" aria-label="Tasks as images" tabindex="0">
+            <table class="result-table num-table task-table">
+              <thead><tr><th scope="col">Task family</th><th scope="col">Metric ↑</th><th scope="col">FM-free baseline</th><th scope="col">Frozen-FM baseline</th><th scope="col">HistoBanana</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Segmentation, 20 sets‡</th><td class="txt">mIoU</td><td>.594 <small>SegFormer</small></td><td><strong>.603</strong> <small>UNI + decoder</small></td><td>.556</td></tr>
+                <tr><th scope="row">Gleason, PANDA</th><td class="txt">mIoU</td><td>.343 <small>ConvNeXt-V2 probe</small></td><td>.465 <small>UNI probe</small></td><td><strong>.546</strong></td></tr>
+                <tr><th scope="row">Gleason, SICAPv2</th><td class="txt">mIoU</td><td>.343 <small>ConvNeXt-V2 probe</small></td><td><strong>.420</strong> <small>UNI probe</small></td><td>.363</td></tr>
+                <tr><th scope="row">Nucleus instances, 6 sets</th><td class="txt">bPQ</td><td><strong>.677</strong> <small>HoVer-Net</small></td><td>.412 <small>UNI + decoder</small></td><td>.607</td></tr>
+                <tr><th scope="row">Cell detection, 6 sets</th><td class="txt">F1</td><td><strong>.881</strong> <small>HoVer-Net</small></td><td>.704 <small>UNI + decoder</small></td><td>.864</td></tr>
+                <tr><th scope="row">Nuclei, CoNSeP*</th><td class="txt">Dice</td><td>.782 <small>nnU-Net</small></td><td>.719 <small>UNI + decoder</small></td><td><strong>.794</strong></td></tr>
+                <tr><th scope="row">Nuclei, Kumar*</th><td class="txt">Dice</td><td>.807 <small>SegFormer</small></td><td>.788 <small>UNI + decoder</small></td><td><strong>.821</strong></td></tr>
+                <tr><th scope="row">Nuclei, Lizard*</th><td class="txt">Dice</td><td><strong>.737</strong> <small>nnU-Net</small></td><td>.551 <small>UNI + decoder</small></td><td>.706</td></tr>
+                <tr><th scope="row">TLS, 678 slides</th><td class="txt">F1</td><td>–</td><td>.140 <small>H-optimus-0 + decoder</small></td><td><strong>.452</strong></td></tr>
+                <tr><th scope="row">Classification, 4 sets</th><td class="txt">bal. acc.</td><td>.538 <small>ConvNeXt-V2 probe</small></td><td><strong>.675</strong> <small>UNI probe</small></td><td>.518</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="result-note">*Zero-shot: the dataset is in no training mix. ‡Dataset and scale pairs. The same weights generate (FID 6.12, H1-FD 338 on PanHE). HistoBanana-Instruct, tuned on task canvases alone, is in the tables below. No pathologist has assessed the results.</p>
+        </div>
+
+        <div class="benchmark-comparison hx" id="heldout" data-hx-flan>
+          <div class="comparison-heading">
+            <div class="hx-kicker">Zero-shot test, FLAN style</div>
+            <h3>Held-out task families</h3>
+            <p>Can the model do a kind of task it never trained on, from the instruction alone? Following FLAN, we held out virtual IHC and tested it zero-shot.</p>
+          </div>
+          <div class="hx-points">
+            <article class="hx-point">
+              <span class="hx-tag">Setup</span>
+              <ul class="hx-list">
+                <li>HistoBanana-Gen instruction-tuned on every task family except virtual IHC. 8 independent runs, 100k updates each.</li>
+                <li>At test, the instruction names the marker and its cell type: <code class="hx-code">red: lymphocyte (CD3/CD20+)</code>.</li>
+                <li>A run passes pre-registered gates: above chance, and at least a quarter of the way to a supervised model.</li>
+              </ul>
+            </article>
+            <article class="hx-point is-key">
+              <span class="hx-tag">Result</span>
+              <p class="hx-kpi"><strong>4 of 5</strong><span>learnable markers transfer in all 8 runs</span></p>
+              <ul class="hx-list">
+                <li>CD3/CD20 matches the supervised model (mIoU .585 vs .585; chance .492).</li>
+              </ul>
+            </article>
+            <article class="hx-point">
+              <span class="hx-tag">Why it works</span>
+              <p class="hx-kpi"><strong>16 of 16</strong><span>cases transfer with the cell-type word alone</span></p>
+              <ul class="hx-list">
+                <li>The marker code alone transfers in 1 of 32. The model reuses a cell type it knows; it does not read marker biology.</li>
+              </ul>
+            </article>
+            <article class="hx-point">
+              <span class="hx-tag">Limits</span>
+              <ul class="hx-list">
+                <li>&alpha;SMA stays at chance. ERG, MIST1 and MNDA cannot be judged.</li>
+                <li>Zero-shot stays below HistoBanana trained on the markers.</li>
+                <li>Cell detection transfers; nucleus instances and Gleason grading do not.</li>
+              </ul>
+            </article>
+          </div>
+          <div class="hx-figure">
+            <figure class="hx-panel hx-panel-ex">
+              <div class="hx-panel-head"><span class="hx-letter">a</span><span>Zero-shot answers on held-out crops</span></div>
+              <div class="hx-cols hx-cols-3" aria-hidden="true"><span>H&amp;E</span><span>zero-shot answer</span><span>IF truth</span></div>
+              <div class="hx-examples" data-hx-ex></div>
+              <figcaption>SegPath test crops at 0.5 &micro;m/px, from one run. Each crop is the one closest to the marker&rsquo;s median score.</figcaption>
+            </figure>
+            <div class="hx-charts">
+              <figure class="hx-panel">
+                <div class="hx-panel-head"><span class="hx-letter">b</span><span>Virtual IHC, never trained: test mIoU per marker</span></div>
+                <div class="hx-legend" data-hx-legend="flan" aria-hidden="true"></div>
+                <div class="hx-chart" data-hx-chart="flan"></div>
+                <figcaption>One dot per run; filled = passes the gates. Hover for values.</figcaption>
+              </figure>
+              <figure class="hx-panel">
+                <div class="hx-panel-head"><span class="hx-letter">c</span><span>Three other held-out families</span></div>
+                <div class="hx-chart" data-hx-chart="fam"></div>
+                <figcaption>Each family held out in its own models (2 runs). Marks as in b.</figcaption>
+              </figure>
+            </div>
+          </div>
+          <details class="more-table hx-table"><summary>All numbers</summary><div data-hx-table="flan"></div></details>
+        </div>
+
+        <div class="benchmark-comparison hx" id="bindings" data-hx-multi>
+          <div class="comparison-heading">
+            <div class="hx-kicker">Composition</div>
+            <h3>Several bindings in one instruction</h3>
+            <p>The model follows one <code class="hx-code">colour: class</code> binding, but with several in one instruction a single pass blends the colours. Running it one clause at a time keeps them apart.</p>
+          </div>
+          <div class="hx-points">
+            <article class="hx-point">
+              <span class="hx-tag">One pass</span>
+              <p class="hx-kpi"><strong>.58 / .54</strong><span>binding accuracy (two runs); chance .46</span></p>
+            </article>
+            <article class="hx-point is-key">
+              <span class="hx-tag">Clause by clause</span>
+              <p class="hx-kpi"><strong>.78</strong><span>in both runs</span></p>
+              <ul class="hx-list">
+                <li>Each forward pass adds one binding to its own previous answer. Colour&ndash;class pairs never seen in training score as well as trained ones.</li>
+              </ul>
+            </article>
+          </div>
+
+          <div class="hx-figure hx-figure-mb">
+            <figure class="hx-panel hx-panel-ex">
+              <div class="hx-panel-head"><span class="hx-letter">a</span><span>Held-out test items</span></div>
+              <div class="hx-cols hx-cols-4" aria-hidden="true"><span>H&amp;E</span><span>one pass</span><span>clause by clause</span><span>target</span></div>
+              <div class="hx-examples" data-hx-mbex></div>
+              <figcaption>The first four held-out items. <span class="hx-new">new pair</span>: colour never paired with that class in training.</figcaption>
+            </figure>
+            <div class="hx-charts">
+              <figure class="hx-panel">
+                <div class="hx-panel-head"><span class="hx-letter">b</span><span>Binding accuracy, 224 held-out items</span></div>
+                <div class="hx-legend" data-hx-legend="multi" aria-hidden="true"></div>
+                <div class="hx-chart" data-hx-chart="multi"></div>
+                <figcaption>Two runs per readout. System route: Qwen3-VL-8B parses the instruction and code composes the masks.</figcaption>
+              </figure>
+              <article class="hx-point">
+                <span class="hx-tag">Limits</span>
+                <ul class="hx-list">
+                  <li>The clauses and their order are given, so this shows execution, not parsing.</li>
+                  <li>Spatial filters such as &ldquo;largest&rdquo; or &ldquo;inside&rdquo; are not solved.</li>
+                </ul>
+              </article>
+            </div>
+          </div>
+          <details class="more-table hx-table"><summary>All numbers</summary><div data-hx-table="multi"></div></details>
         </div>
 
         <div class="more-results">
@@ -609,104 +798,104 @@
 <details class="more-table"><summary>The nine task families</summary>
 <div class="result-table-wrap" role="region" aria-label="The nine task families" tabindex="0"><table class="result-table num-table">
 <thead>
-<tr><th scope="col">Family</th><th scope="col">Metric</th><th scope="col">Test</th><th scope="col">HistoBanana-Instruct</th><th scope="col">FM-free baseline</th><th scope="col">Frozen-FM baseline</th></tr>
+<tr><th scope="col">Family</th><th scope="col">Metric</th><th scope="col">Test</th><th scope="col">HistoBanana</th><th scope="col">HistoBanana-Instruct</th><th scope="col">FM-free baseline</th><th scope="col">Frozen-FM baseline</th></tr>
 </thead><tbody>
-<tr><th scope="row">Tissue segmentation</th><td>mIoU ↑, mean</td><td>6 sets</td><td>.679</td><td><strong>.720</strong> (SegFormer)</td><td>.719 (UNI + decoder)</td></tr>
-<tr><th scope="row">Nuclei segmentation</th><td>mIoU ↑, mean</td><td>4 sets<sup>e</sup></td><td>.389</td><td><strong>.477</strong> (SegFormer)</td><td>.469 (UNI + decoder)</td></tr>
-<tr><th scope="row">Tissue and nuclei</th><td>mIoU ↑, mean</td><td>PUMA<sup>e</sup></td><td>.255</td><td>.366 (SegFormer)</td><td><strong>.400</strong> (UNI + decoder)</td></tr>
-<tr><th scope="row">Virtual IHC</th><td>mIoU ↑, mean</td><td>8 markers</td><td>.612</td><td><strong>.641</strong> (nnU-Net)</td><td>.635 (UNI + decoder)</td></tr>
-<tr><th scope="row">Gleason, PANDA</th><td>mIoU / tumour IoU ↑</td><td>10,670 images</td><td><strong>.517</strong> / <strong>.834</strong></td><td>.343 / .653 (probe<sup>b</sup>)</td><td>.465 / .768 (UNI probe)</td></tr>
-<tr><th scope="row">Gleason, SICAPv2</th><td>mIoU / tumour IoU ↑</td><td>4,006 images</td><td>.374 / <strong>.688</strong></td><td>.343 / .543 (probe<sup>b</sup>)</td><td><strong>.420</strong> / .630 (UNI probe)</td></tr>
-<tr><th scope="row">Nucleus instances</th><td>bPQ ↑, mean</td><td>6 sets<sup>c</sup></td><td>.573</td><td>.583 (nnU-Net), <strong>.677</strong> (HoVer-Net)</td><td>.412 (UNI + decoder)</td></tr>
-<tr><th scope="row">Cell detection</th><td>localisation F1 ↑, mean</td><td>6 sets<sup>c</sup></td><td>.858</td><td>.812 (nnU-Net), <strong>.881</strong> (HoVer-Net)</td><td>.704 (UNI + decoder)</td></tr>
-<tr><th scope="row">TLS detection</th><td>F1 ↑</td><td>678 slides</td><td><strong>.258</strong></td><td>–</td><td>.140 (H-optimus-0 + decoder)</td></tr>
-<tr><th scope="row">Classification</th><td>bal. acc. ↑, mean</td><td>4 sets<sup>d</sup></td><td>.496</td><td>.538 (probe<sup>b</sup>)</td><td><strong>.675</strong> (UNI probe)</td></tr>
+<tr><th scope="row">Tissue segmentation</th><td>mIoU ↑, mean</td><td>6 sets</td><td>.645</td><td>.679</td><td><strong>.720</strong> (SegFormer)</td><td>.719 (UNI + decoder)</td></tr>
+<tr><th scope="row">Nuclei segmentation</th><td>mIoU ↑, mean</td><td>4 sets<sup>e</sup></td><td>.426</td><td>.389</td><td><strong>.477</strong> (SegFormer)</td><td>.469 (UNI + decoder)</td></tr>
+<tr><th scope="row">Tissue and nuclei</th><td>mIoU ↑, mean</td><td>PUMA<sup>e</sup></td><td>.263</td><td>.255</td><td>.366 (SegFormer)</td><td><strong>.400</strong> (UNI + decoder)</td></tr>
+<tr><th scope="row">Virtual IHC</th><td>mIoU ↑, mean</td><td>8 markers</td><td>.628</td><td>.612</td><td><strong>.641</strong> (nnU-Net)</td><td>.635 (UNI + decoder)</td></tr>
+<tr><th scope="row">Gleason, PANDA</th><td>mIoU / tumour IoU ↑</td><td>10,670 images</td><td><strong>.546</strong> / <strong>.840</strong></td><td>.517 / .834</td><td>.343 / .653 (probe<sup>b</sup>)</td><td>.465 / .768 (UNI probe)</td></tr>
+<tr><th scope="row">Gleason, SICAPv2</th><td>mIoU / tumour IoU ↑</td><td>4,006 images</td><td>.363 / .673</td><td>.374 / <strong>.688</strong></td><td>.343 / .543 (probe<sup>b</sup>)</td><td><strong>.420</strong> / .630 (UNI probe)</td></tr>
+<tr><th scope="row">Nucleus instances</th><td>bPQ ↑, mean</td><td>6 sets<sup>c</sup></td><td>.607</td><td>.573</td><td>.583 (nnU-Net), <strong>.677</strong> (HoVer-Net)</td><td>.412 (UNI + decoder)</td></tr>
+<tr><th scope="row">Cell detection</th><td>localisation F1 ↑, mean</td><td>6 sets<sup>c</sup></td><td>.864</td><td>.858</td><td>.812 (nnU-Net), <strong>.881</strong> (HoVer-Net)</td><td>.704 (UNI + decoder)</td></tr>
+<tr><th scope="row">TLS detection</th><td>F1 ↑</td><td>678 slides</td><td><strong>.452</strong></td><td>.258</td><td>–</td><td>.140 (H-optimus-0 + decoder)</td></tr>
+<tr><th scope="row">Classification</th><td>bal. acc. ↑, mean</td><td>4 sets<sup>d</sup></td><td>.518</td><td>.496</td><td>.538 (probe<sup>b</sup>)</td><td><strong>.675</strong> (UNI probe)</td></tr>
 </tbody></table></div>
 <p class="result-note">one row each (Gleason grading: one row per dataset), against the strongest baselines we ran (FM-free: no pathology FM; ImageNet initialisation allowed); best value of each row in bold.
  <sup>b</sup>ImageNet ConvNeXt-V2-B linear probe.
-<sup>c</sup>MoNuSAC, PUMA, TNBC at 0.5 and 0.25 µm/px (TNBC has no instance maps, so it is zero-shot for HistoBanana-Instruct); nnU-Net and HoVer-Net per dataset; segmentation baselines give instances as connected components, HoVer-Net by its own watershed. Cell detection with every painted component counted as one cell, instead of the distance-transform peaks used in the paper, gives F1 .176.
+<sup>c</sup>MoNuSAC, PUMA, TNBC at 0.5 and 0.25 µm/px (TNBC has no instance maps, so it is zero-shot for both models); nnU-Net and HoVer-Net per dataset; segmentation baselines give instances as connected components, HoVer-Net by its own watershed. Cell detection with every painted component counted as one cell, instead of the distance-transform peaks used in the paper, gives F1 .147 for HistoBanana and .176 for HistoBanana-Instruct.
 <sup>d</sup>BRACS, TCGA-UT-8K, PANDA (two sites). <sup>e</sup>At 0.5 and 0.25 µm/px.</p>
 </details>
 <details class="more-table"><summary>Segmentation per dataset</summary>
 <div class="result-table-wrap" role="region" aria-label="Segmentation per dataset" tabindex="0"><table class="result-table num-table">
 <thead>
-<tr><th scope="col"></th><th scope="col"></th><th scope="col" colspan="4">No foundation model</th><th scope="col" colspan="2">Frozen UNI</th></tr>
-<tr><th scope="col">Dataset</th><th scope="col"><strong>HistoBanana-Instruct</strong></th><th scope="col">U-Net, rand.</th><th scope="col">U-Net, IN</th><th scope="col">SegFormer-B2</th><th scope="col">nnU-Net</th><th scope="col">UNI + lin.</th><th scope="col">UNI + dec.</th></tr>
-<tr><th scope="col"></th><th scope="col">1 model</th><th scope="col">1 multi-task</th><th scope="col">1 multi-task</th><th scope="col">1 multi-task</th><th scope="col">1 per dataset</th><th scope="col">1 multi-task</th><th scope="col">1 multi-task</th></tr>
+<tr><th scope="col"></th><th scope="col"></th><th scope="col"></th><th scope="col" colspan="4">No foundation model</th><th scope="col" colspan="2">Frozen UNI</th></tr>
+<tr><th scope="col">Dataset</th><th scope="col"><strong>HistoBanana</strong></th><th scope="col">HistoBanana-Instruct</th><th scope="col">U-Net, rand.</th><th scope="col">U-Net, IN</th><th scope="col">SegFormer-B2</th><th scope="col">nnU-Net</th><th scope="col">UNI + lin.</th><th scope="col">UNI + dec.</th></tr>
+<tr><th scope="col"></th><th scope="col">1 model</th><th scope="col">1 model</th><th scope="col">1 multi-task</th><th scope="col">1 multi-task</th><th scope="col">1 multi-task</th><th scope="col">1 per dataset</th><th scope="col">1 multi-task</th><th scope="col">1 multi-task</th></tr>
 </thead><tbody>
-<tr><th scope="row">BEETLE</th><td>.658</td><td>.623</td><td>.690</td><td><strong>.802</strong></td><td>.585</td><td>.637</td><td>.757</td></tr>
-<tr><th scope="row">DigestPath</th><td>.786</td><td>.726</td><td>.788</td><td>.793</td><td>.776</td><td>.796</td><td><strong>.804</strong></td></tr>
-<tr><th scope="row">GlaS</th><td>.859</td><td>.801</td><td>.848</td><td>.856</td><td>.854</td><td><strong>.872</strong></td><td>.868</td></tr>
-<tr><th scope="row">Histo-Seg</th><td>.387</td><td>.330</td><td>.410</td><td>.423</td><td>.402</td><td>.423</td><td><strong>.442</strong></td></tr>
-<tr><th scope="row">SICAPv2</th><td>.677</td><td>.646</td><td>.692</td><td>.694</td><td><strong>.696</strong></td><td>.680</td><td><strong>.696</strong></td></tr>
-<tr><th scope="row">TIGER, whole-slide</th><td>.707</td><td><strong>.767</strong></td><td>.761</td><td>.752</td><td>.752</td><td>.751</td><td>.746</td></tr>
-<tr><th scope="row">MoNuSAC</th><td>.501</td><td>.423</td><td>.521</td><td><strong>.590</strong></td><td>.552</td><td>.416</td><td>.589</td></tr>
-<tr><th scope="row">TNBC</th><td>.206</td><td>.164</td><td>.171</td><td><strong>.309</strong></td><td>.208</td><td>.194</td><td>.299</td></tr>
-<tr><th scope="row">MoNuSAC @0.25 µm/px</th><td>.605</td><td>.554</td><td>.647</td><td><strong>.679</strong></td><td>.675</td><td>.577</td><td>.662</td></tr>
-<tr><th scope="row">TNBC @0.25 µm/px</th><td>.244</td><td>.299</td><td>.319</td><td><strong>.331</strong></td><td>.283</td><td>.281</td><td>.327</td></tr>
-<tr><th scope="row">PUMA</th><td>.222</td><td>.178</td><td>.208</td><td>.355</td><td>.307</td><td>.266</td><td><strong>.399</strong></td></tr>
-<tr><th scope="row">PUMA @0.25 µm/px</th><td>.288</td><td>.286</td><td>.300</td><td>.377</td><td>.325</td><td>.337</td><td><strong>.401</strong></td></tr>
-<tr><th scope="row">SegPath panCK</th><td>.755</td><td>.704</td><td>.748</td><td>.768</td><td>.764</td><td>.772</td><td><strong>.783</strong></td></tr>
-<tr><th scope="row">SegPath αSMA</th><td>.599</td><td>.468</td><td>.556</td><td>.581</td><td>.592</td><td>.606</td><td><strong>.614</strong></td></tr>
-<tr><th scope="row">SegPath CD235a</th><td>.654</td><td>.657</td><td>.679</td><td>.672</td><td><strong>.710</strong></td><td>.635</td><td>.698</td></tr>
-<tr><th scope="row">SegPath CD45RB</th><td>.631</td><td>.616</td><td>.638</td><td>.641</td><td><strong>.660</strong></td><td>.553</td><td>.647</td></tr>
-<tr><th scope="row">SegPath CD3/CD20</th><td>.623</td><td>.613</td><td>.612</td><td>.609</td><td><strong>.650</strong></td><td>.524</td><td>.624</td></tr>
-<tr><th scope="row">SegPath ERG</th><td>.549</td><td>.499</td><td>.499</td><td>.554</td><td>.569</td><td>.553</td><td><strong>.575</strong></td></tr>
-<tr><th scope="row">SegPath MIST1</th><td>.557</td><td>.505</td><td>.512</td><td>.561</td><td><strong>.618</strong></td><td>.556</td><td>.586</td></tr>
-<tr><th scope="row">SegPath MNDA</th><td>.530</td><td>.519</td><td>.526</td><td>.537</td><td><strong>.564</strong></td><td>.529</td><td>.550</td></tr>
-<tr class="ours"><th scope="row">Mean, 20 sets</th><td>.552</td><td>.519</td><td>.556</td><td>.594</td><td>.577</td><td>.548</td><td><strong>.603</strong></td></tr>
-<tr class="group"><th scope="colgroup" colspan="8"><em>Sets without baseline runs</em></th></tr>
-<tr><th scope="row">BCSS</th><td>.189</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td></tr>
-<tr><th scope="row">IGNITE</th><td>.248</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td></tr>
-<tr><th scope="row">TIGER, ROIs</th><td>.340</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td></tr>
-<tr><th scope="row">RINGS</th><td>.875</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td></tr>
-<tr><th scope="row">PanNuke @0.25 µm/px</th><td>.431</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td></tr>
+<tr><th scope="row">BEETLE</th><td>.530</td><td>.658</td><td>.623</td><td>.690</td><td><strong>.802</strong></td><td>.585</td><td>.637</td><td>.757</td></tr>
+<tr><th scope="row">DigestPath</th><td>.748</td><td>.786</td><td>.726</td><td>.788</td><td>.793</td><td>.776</td><td>.796</td><td><strong>.804</strong></td></tr>
+<tr><th scope="row">GlaS</th><td>.840</td><td>.859</td><td>.801</td><td>.848</td><td>.856</td><td>.854</td><td><strong>.872</strong></td><td>.868</td></tr>
+<tr><th scope="row">Histo-Seg</th><td>.386</td><td>.387</td><td>.330</td><td>.410</td><td>.423</td><td>.402</td><td>.423</td><td><strong>.442</strong></td></tr>
+<tr><th scope="row">SICAPv2</th><td>.671</td><td>.677</td><td>.646</td><td>.692</td><td>.694</td><td><strong>.696</strong></td><td>.680</td><td><strong>.696</strong></td></tr>
+<tr><th scope="row">TIGER, whole-slide</th><td>.696</td><td>.707</td><td><strong>.767</strong></td><td>.761</td><td>.752</td><td>.752</td><td>.751</td><td>.746</td></tr>
+<tr><th scope="row">MoNuSAC</th><td>.584</td><td>.501</td><td>.423</td><td>.521</td><td><strong>.590</strong></td><td>.552</td><td>.416</td><td>.589</td></tr>
+<tr><th scope="row">TNBC</th><td>.252</td><td>.206</td><td>.164</td><td>.171</td><td><strong>.309</strong></td><td>.208</td><td>.194</td><td>.299</td></tr>
+<tr><th scope="row">MoNuSAC @0.25 µm/px</th><td>.614</td><td>.605</td><td>.554</td><td>.647</td><td><strong>.679</strong></td><td>.675</td><td>.577</td><td>.662</td></tr>
+<tr><th scope="row">TNBC @0.25 µm/px</th><td>.254</td><td>.244</td><td>.299</td><td>.319</td><td><strong>.331</strong></td><td>.283</td><td>.281</td><td>.327</td></tr>
+<tr><th scope="row">PUMA</th><td>.243</td><td>.222</td><td>.178</td><td>.208</td><td>.355</td><td>.307</td><td>.266</td><td><strong>.399</strong></td></tr>
+<tr><th scope="row">PUMA @0.25 µm/px</th><td>.284</td><td>.288</td><td>.286</td><td>.300</td><td>.377</td><td>.325</td><td>.337</td><td><strong>.401</strong></td></tr>
+<tr><th scope="row">SegPath panCK</th><td>.768</td><td>.755</td><td>.704</td><td>.748</td><td>.768</td><td>.764</td><td>.772</td><td><strong>.783</strong></td></tr>
+<tr><th scope="row">SegPath αSMA</th><td>.612</td><td>.599</td><td>.468</td><td>.556</td><td>.581</td><td>.592</td><td>.606</td><td><strong>.614</strong></td></tr>
+<tr><th scope="row">SegPath CD235a</th><td>.679</td><td>.654</td><td>.657</td><td>.679</td><td>.672</td><td><strong>.710</strong></td><td>.635</td><td>.698</td></tr>
+<tr><th scope="row">SegPath CD45RB</th><td>.642</td><td>.631</td><td>.616</td><td>.638</td><td>.641</td><td><strong>.660</strong></td><td>.553</td><td>.647</td></tr>
+<tr><th scope="row">SegPath CD3/CD20</th><td>.627</td><td>.623</td><td>.613</td><td>.612</td><td>.609</td><td><strong>.650</strong></td><td>.524</td><td>.624</td></tr>
+<tr><th scope="row">SegPath ERG</th><td>.562</td><td>.549</td><td>.499</td><td>.499</td><td>.554</td><td>.569</td><td>.553</td><td><strong>.575</strong></td></tr>
+<tr><th scope="row">SegPath MIST1</th><td>.577</td><td>.557</td><td>.505</td><td>.512</td><td>.561</td><td><strong>.618</strong></td><td>.556</td><td>.586</td></tr>
+<tr><th scope="row">SegPath MNDA</th><td>.556</td><td>.530</td><td>.519</td><td>.526</td><td>.537</td><td><strong>.564</strong></td><td>.529</td><td>.550</td></tr>
+<tr class="ours"><th scope="row">Mean, 20 sets</th><td>.556</td><td>.552</td><td>.519</td><td>.556</td><td>.594</td><td>.577</td><td>.548</td><td><strong>.603</strong></td></tr>
+<tr class="group"><th scope="colgroup" colspan="9"><em>Sets without baseline runs</em></th></tr>
+<tr><th scope="row">BCSS</th><td>.203</td><td>.189</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td></tr>
+<tr><th scope="row">IGNITE</th><td>.351</td><td>.248</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td></tr>
+<tr><th scope="row">TIGER, ROIs</th><td>.325</td><td>.340</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td></tr>
+<tr><th scope="row">RINGS</th><td>.885</td><td>.875</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td></tr>
+<tr><th scope="row">PanNuke @0.25 µm/px</th><td>.414</td><td>.431</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td></tr>
 </tbody></table></div>
-<p class="result-note">(test mIoU ↑), every test set of HistoBanana-Instruct. All baselines train on the same images and labels and are scored on the same test images ; the mean covers the 20 sets they share. U-Net, rand. / IN: random / ImageNet initialisation; UNI + lin. / dec.: linear head / light decoder. Bold: best per row.</p>
+<p class="result-note">(test mIoU ↑), every test set of HistoBanana and of the instruction-tuned HistoBanana-Instruct. All baselines train on the same images and labels and are scored on the same test images ; the mean covers the 20 sets they share. U-Net, rand. / IN: random / ImageNet initialisation; UNI + lin. / dec.: linear head / light decoder. Bold: best per row.</p>
 </details>
 <details class="more-table"><summary>Gleason grading per class</summary>
 <div class="result-table-wrap" role="region" aria-label="Gleason grading per class" tabindex="0"><table class="result-table num-table">
 <thead>
 <tr><th scope="col"></th><th scope="col" colspan="3">PANDA (10,670 images, 0.5 µm/px)</th><th scope="col" colspan="3">SICAPv2 (4,006 images, 1 µm/px)</th></tr>
-<tr><th scope="col">Class</th><th scope="col">HistoBanana-Instruct</th><th scope="col">ConvNeXt probe</th><th scope="col">UNI probe</th><th scope="col">HistoBanana-Instruct</th><th scope="col">ConvNeXt probe</th><th scope="col">UNI probe</th></tr>
+<tr><th scope="col">Class</th><th scope="col">HistoBanana</th><th scope="col">ConvNeXt probe</th><th scope="col">UNI probe</th><th scope="col">HistoBanana</th><th scope="col">ConvNeXt probe</th><th scope="col">UNI probe</th></tr>
 </thead><tbody>
-<tr><th scope="row">Background / non-cancerous</th><td><strong>.594</strong></td><td>.522</td><td>.578</td><td><strong>.907</strong></td><td>.774</td><td>.849</td></tr>
-<tr><th scope="row">Stroma</th><td><strong>.873</strong></td><td>.679</td><td>.786</td><td>–</td><td>–</td><td>–</td></tr>
-<tr><th scope="row">Benign epithelium</th><td><strong>.533</strong></td><td>.242</td><td>.418</td><td>–</td><td>–</td><td>–</td></tr>
-<tr><th scope="row">Gleason 3</th><td>.392</td><td>.251</td><td><strong>.393</strong></td><td>.285</td><td>.210</td><td><strong>.324</strong></td></tr>
-<tr><th scope="row">Gleason 4</th><td><strong>.448</strong></td><td>.261</td><td>.419</td><td>.277</td><td>.304</td><td><strong>.389</strong></td></tr>
-<tr><th scope="row">Gleason 5</th><td><strong>.263</strong></td><td>.106</td><td>.196</td><td>.028</td><td>.084</td><td><strong>.116</strong></td></tr>
-<tr><th scope="row">mIoU ↑</th><td><strong>.517</strong></td><td>.343</td><td>.465</td><td>.374</td><td>.343</td><td><strong>.420</strong></td></tr>
-<tr><th scope="row">Gleason 5, predicted / true area</th><td>1.88</td><td>4.54</td><td>2.55</td><td>0.18</td><td>8.56</td><td>5.15</td></tr>
+<tr><th scope="row">Background / non-cancerous</th><td><strong>.594</strong></td><td>.522</td><td>.578</td><td><strong>.908</strong></td><td>.774</td><td>.849</td></tr>
+<tr><th scope="row">Stroma</th><td><strong>.880</strong></td><td>.679</td><td>.786</td><td>–</td><td>–</td><td>–</td></tr>
+<tr><th scope="row">Benign epithelium</th><td><strong>.534</strong></td><td>.242</td><td>.418</td><td>–</td><td>–</td><td>–</td></tr>
+<tr><th scope="row">Gleason 3</th><td><strong>.465</strong></td><td>.251</td><td>.393</td><td>.268</td><td>.210</td><td><strong>.324</strong></td></tr>
+<tr><th scope="row">Gleason 4</th><td><strong>.523</strong></td><td>.261</td><td>.419</td><td>.252</td><td>.304</td><td><strong>.389</strong></td></tr>
+<tr><th scope="row">Gleason 5</th><td><strong>.278</strong></td><td>.106</td><td>.196</td><td>.025</td><td>.084</td><td><strong>.116</strong></td></tr>
+<tr><th scope="row">mIoU ↑</th><td><strong>.546</strong></td><td>.343</td><td>.465</td><td>.363</td><td>.343</td><td><strong>.420</strong></td></tr>
+<tr><th scope="row">Gleason 5, predicted / true area</th><td>0.65</td><td>4.54</td><td>2.55</td><td>0.11</td><td>8.56</td><td>5.15</td></tr>
 </tbody></table></div>
-<p class="result-note">(pooled test IoU ↑). Each grade is a separate class; Gleason 5 is 1.1 % of the labelled pixels on both sets (Gleason 3 / 4: 4.1 / 7.2 % on PANDA, 2.9 / 7.1 % on SICAPv2). Probes: logistic regression on the patch tokens of frozen ImageNet ConvNeXt-V2-B and UNI, whose training split also contains slides HistoBanana-Instruct does not train on. First row: PANDA's background class, SICAPv2's non-cancerous class. Area ratio above 1: the grade is over-painted.</p>
+<p class="result-note">(pooled test IoU ↑), HistoBanana (HistoBanana-Instruct: mIoU .517 and .374). Each grade is a separate class; Gleason 5 is 1.1 % of the labelled pixels on both sets (Gleason 3 / 4: 4.1 / 7.2 % on PANDA, 2.9 / 7.1 % on SICAPv2). Probes: logistic regression on the patch tokens of frozen ImageNet ConvNeXt-V2-B and UNI, whose training split also contains slides our models do not train on. First row: PANDA's background class, SICAPv2's non-cancerous class. Area ratio above 1: the grade is over-painted.</p>
 </details>
 <details class="more-table"><summary>Instances, detection and classification per dataset</summary>
 <div class="result-table-wrap" role="region" aria-label="Instances, detection and classification per dataset" tabindex="0"><table class="result-table num-table">
 <thead>
-<tr><th scope="col">Dataset</th><th scope="col">HistoBanana-Instruct</th><th scope="col">nnU-Net</th><th scope="col">UNI + dec. / probe</th><th scope="col">HoVer-Net</th><th scope="col">ConvNeXt probe</th></tr>
+<tr><th scope="col">Dataset</th><th scope="col">HistoBanana</th><th scope="col">HistoBanana-Instruct</th><th scope="col">nnU-Net</th><th scope="col">UNI + dec. / probe</th><th scope="col">HoVer-Net</th><th scope="col">ConvNeXt probe</th></tr>
 </thead><tbody>
-<tr class="group"><th scope="colgroup" colspan="6"><em>Nucleus instances, bPQ ↑</em></th></tr>
-<tr><th scope="row">MoNuSAC</th><td>.544</td><td>.464</td><td>.263</td><td><strong>.597</strong></td><td>–</td></tr>
-<tr><th scope="row">PUMA</th><td>.601</td><td>.617</td><td>.390</td><td><strong>.722</strong></td><td>–</td></tr>
-<tr><th scope="row">TNBC</th><td>.501</td><td>.595</td><td>.395</td><td><strong>.623</strong></td><td>–</td></tr>
-<tr><th scope="row">MoNuSAC @0.25 µm/px</th><td>.563</td><td>.520</td><td>.410</td><td><strong>.629</strong></td><td>–</td></tr>
-<tr><th scope="row">PUMA @0.25 µm/px</th><td>.663</td><td>.671</td><td>.504</td><td><strong>.784</strong></td><td>–</td></tr>
-<tr><th scope="row">TNBC @0.25 µm/px</th><td>.567</td><td>.631</td><td>.511</td><td><strong>.705</strong></td><td>–</td></tr>
-<tr><th scope="row">PanNuke @0.25 µm/px<sup>†</sup></th><td>.507</td><td>–</td><td>–</td><td>–</td><td>–</td></tr>
-<tr class="group"><th scope="colgroup" colspan="6"><em>Cell detection, localisation F1 ↑</em></th></tr>
-<tr><th scope="row">MoNuSAC</th><td>.814</td><td>.803</td><td>.686</td><td><strong>.843</strong></td><td>–</td></tr>
-<tr><th scope="row">PUMA</th><td>.844</td><td>.842</td><td>.700</td><td><strong>.874</strong></td><td>–</td></tr>
-<tr><th scope="row">TNBC</th><td><strong>.869</strong></td><td>.811</td><td>.651</td><td>.844</td><td>–</td></tr>
-<tr><th scope="row">MoNuSAC @0.25 µm/px</th><td>.849</td><td>.813</td><td>.753</td><td><strong>.882</strong></td><td>–</td></tr>
-<tr><th scope="row">PUMA @0.25 µm/px</th><td>.886</td><td>.809</td><td>.734</td><td><strong>.947</strong></td><td>–</td></tr>
-<tr><th scope="row">TNBC @0.25 µm/px</th><td>.885</td><td>.792</td><td>.703</td><td><strong>.894</strong></td><td>–</td></tr>
-<tr><th scope="row">PanNuke @0.25 µm/px<sup>†</sup></th><td>.815</td><td>–</td><td>–</td><td>–</td><td>–</td></tr>
-<tr class="group"><th scope="colgroup" colspan="6"><em>Classification, balanced accuracy ↑</em></th></tr>
-<tr><th scope="row">BRACS</th><td>.335</td><td>–</td><td><strong>.509</strong></td><td>–</td><td>.424</td></tr>
-<tr><th scope="row">TCGA-UT-8K</th><td>.198</td><td>–</td><td><strong>.605</strong></td><td>–</td><td>.341</td></tr>
-<tr><th scope="row">PANDA, Radboud</th><td>.661</td><td>–</td><td><strong>.747</strong></td><td>–</td><td>.656</td></tr>
-<tr><th scope="row">PANDA, Karolinska</th><td>.791</td><td>–</td><td><strong>.840</strong></td><td>–</td><td>.732</td></tr>
+<tr class="group"><th scope="colgroup" colspan="7"><em>Nucleus instances, bPQ ↑</em></th></tr>
+<tr><th scope="row">MoNuSAC</th><td>.589</td><td>.544</td><td>.464</td><td>.263</td><td><strong>.597</strong></td><td>–</td></tr>
+<tr><th scope="row">PUMA</th><td>.635</td><td>.601</td><td>.617</td><td>.390</td><td><strong>.722</strong></td><td>–</td></tr>
+<tr><th scope="row">TNBC</th><td>.537</td><td>.501</td><td>.595</td><td>.395</td><td><strong>.623</strong></td><td>–</td></tr>
+<tr><th scope="row">MoNuSAC @0.25 µm/px</th><td>.579</td><td>.563</td><td>.520</td><td>.410</td><td><strong>.629</strong></td><td>–</td></tr>
+<tr><th scope="row">PUMA @0.25 µm/px</th><td>.710</td><td>.663</td><td>.671</td><td>.504</td><td><strong>.784</strong></td><td>–</td></tr>
+<tr><th scope="row">TNBC @0.25 µm/px</th><td>.593</td><td>.567</td><td>.631</td><td>.511</td><td><strong>.705</strong></td><td>–</td></tr>
+<tr><th scope="row">PanNuke @0.25 µm/px<sup>†</sup></th><td>.546</td><td>.507</td><td>–</td><td>–</td><td>–</td><td>–</td></tr>
+<tr class="group"><th scope="colgroup" colspan="7"><em>Cell detection, localisation F1 ↑</em></th></tr>
+<tr><th scope="row">MoNuSAC</th><td>.832</td><td>.814</td><td>.803</td><td>.686</td><td><strong>.843</strong></td><td>–</td></tr>
+<tr><th scope="row">PUMA</th><td>.868</td><td>.844</td><td>.842</td><td>.700</td><td><strong>.874</strong></td><td>–</td></tr>
+<tr><th scope="row">TNBC</th><td>.857</td><td><strong>.869</strong></td><td>.811</td><td>.651</td><td>.844</td><td>–</td></tr>
+<tr><th scope="row">MoNuSAC @0.25 µm/px</th><td>.859</td><td>.849</td><td>.813</td><td>.753</td><td><strong>.882</strong></td><td>–</td></tr>
+<tr><th scope="row">PUMA @0.25 µm/px</th><td>.894</td><td>.886</td><td>.809</td><td>.734</td><td><strong>.947</strong></td><td>–</td></tr>
+<tr><th scope="row">TNBC @0.25 µm/px</th><td>.874</td><td>.885</td><td>.792</td><td>.703</td><td><strong>.894</strong></td><td>–</td></tr>
+<tr><th scope="row">PanNuke @0.25 µm/px<sup>†</sup></th><td>.824</td><td>.815</td><td>–</td><td>–</td><td>–</td><td>–</td></tr>
+<tr class="group"><th scope="colgroup" colspan="7"><em>Classification, balanced accuracy ↑</em></th></tr>
+<tr><th scope="row">BRACS</th><td>.355</td><td>.335</td><td>–</td><td><strong>.509</strong></td><td>–</td><td>.424</td></tr>
+<tr><th scope="row">TCGA-UT-8K</th><td>.206</td><td>.198</td><td>–</td><td><strong>.605</strong></td><td>–</td><td>.341</td></tr>
+<tr><th scope="row">PANDA, Radboud</th><td>.690</td><td>.661</td><td>–</td><td><strong>.747</strong></td><td>–</td><td>.656</td></tr>
+<tr><th scope="row">PANDA, Karolinska</th><td>.822</td><td>.791</td><td>–</td><td><strong>.840</strong></td><td>–</td><td>.732</td></tr>
 </tbody></table></div>
 <p class="result-note">the families given as means in the family table. nnU-Net and HoVer-Net are trained per dataset; segmentation baselines give instances as connected components, HoVer-Net by its own watershed; classification baselines are linear probes on frozen features (UNI; ImageNet ConvNeXt-V2-B). TNBC is queried with the MoNuSAC instance and the PUMA detection instruction. <sup>†</sup>No baseline runs; not in the means.</p>
 </details>
@@ -716,13 +905,14 @@
 <tr><th scope="col"></th><th scope="col" colspan="4">Nuclei Dice ↑</th><th scope="col" colspan="4">Nuclei bPQ ↑</th></tr>
 <tr><th scope="col">Method</th><th scope="col">CoNSeP</th><th scope="col">Kumar</th><th scope="col">Lizard<sup>‡</sup></th><th scope="col">PanNuke<sup>§</sup></th><th scope="col">CoNSeP</th><th scope="col">Kumar</th><th scope="col">Lizard<sup>‡</sup></th><th scope="col">PanNuke<sup>§</sup></th></tr>
 </thead><tbody>
-<tr class="ours"><th scope="row"><strong>HistoBanana-Instruct (ours)</strong></th><td>.772</td><td><strong>.824</strong></td><td>.685</td><td><strong>.806</strong></td><td>.182</td><td><strong>.424</strong></td><td>.148</td><td>.407</td></tr>
+<tr class="ours"><th scope="row"><strong>HistoBanana (ours)</strong></th><td><strong>.794</strong></td><td>.821</td><td>.706</td><td><strong>.810</strong></td><td>.265</td><td><strong>.461</strong></td><td>.216</td><td><strong>.459</strong></td></tr>
+<tr><th scope="row">HistoBanana-Instruct (ours)</th><td>.772</td><td><strong>.824</strong></td><td>.685</td><td>.806</td><td>.182</td><td>.424</td><td>.148</td><td>.407</td></tr>
 <tr><th scope="row">U-Net, random init</th><td>.732</td><td>.648</td><td>.600</td><td>.669</td><td>.182</td><td>.274</td><td>.183</td><td>.256</td></tr>
 <tr><th scope="row">SegFormer-B2, ImageNet</th><td>.713</td><td>.807</td><td>.686</td><td>.757</td><td>.133</td><td>.394</td><td>.231</td><td>.345</td></tr>
-<tr><th scope="row">nnU-Net v2</th><td><strong>.782</strong></td><td>.776</td><td><strong>.737</strong></td><td>.784</td><td><strong>.332</strong></td><td>.421</td><td><strong>.358</strong></td><td><strong>.424</strong></td></tr>
+<tr><th scope="row">nnU-Net v2</th><td>.782</td><td>.776</td><td><strong>.737</strong></td><td>.784</td><td><strong>.332</strong></td><td>.421</td><td><strong>.358</strong></td><td>.424</td></tr>
 <tr><th scope="row">Frozen UNI + light decoder</th><td>.719</td><td>.788</td><td>.551</td><td>.726</td><td>.136</td><td>.289</td><td>.105</td><td>.263</td></tr>
 </tbody></table></div>
-<p class="result-note">CoNSeP, Kumar and Lizard are in no training mix; <sup>‡</sup>Lizard re-annotates GlaS and DigestPath regions; the 30 regions drawn from GlaS training images, which are in the mix of HistoBanana-Instruct, are excluded (212 of 242 remain; with them, every value changes by less than .01); <sup>§</sup>PanNuke's training folds are in the mix of HistoBanana-Instruct, its test fold is not. Every method is run as its TNBC nuclei task (for HistoBanana-Instruct, the TNBC instruction; for the baselines, their TNBC output), on images at the dataset's native scale (0.25 µm/px; Lizard 0.5 µm/px); instances are 8-connected components of the predicted nuclei.</p>
+<p class="result-note">CoNSeP, Kumar and Lizard are in no training mix; <sup>‡</sup>Lizard re-annotates GlaS and DigestPath regions; the 30 regions drawn from GlaS training images, which are in the mix of both our models, are excluded (212 of 242 remain; with them, every value changes by less than .01); <sup>§</sup>PanNuke's training folds are in the mix of both models, its test fold is not. Every method is run as its TNBC nuclei task (for our models, the TNBC instruction; for the baselines, their TNBC output), on images at the dataset's native scale (0.25 µm/px; Lizard 0.5 µm/px); instances are 8-connected components of the predicted nuclei.</p>
 </details>
 <!-- more-results:end -->
         </div>
@@ -730,7 +920,7 @@
         <div class="figure-row">
           <figure class="wide-paper-figure narrow-figure">
             <img src="assets/fig/kshot.webp" alt="Line plots of few-shot slide classification on PANDA and TCGA-UT-8K with and without synthetic slides" loading="lazy" width="2000" height="879">
-            <figcaption><strong>Synthetic slides for few-shot classification.</strong> One synthetic slide per real slide; logistic regression on frozen TITAN features, mean and standard error over 10 seeds. The gain is largest when real slides are fewest.</figcaption>
+            <figcaption><strong>Synthetic slides for few-shot classification.</strong> One synthetic slide per real slide; logistic regression on frozen TITAN features, mean and standard error over 10 repeats. The gain is largest when real slides are fewest.</figcaption>
           </figure>
         </div>
       </div>
@@ -762,7 +952,7 @@
         <div class="section-heading">
           <p class="section-kicker">Image credits</p>
           <h2>Image credits</h2>
-          <p>All images in the teaser zooms, the generation gallery and the region viewer are generated by HistoBanana. The task demos and the explainer video use test images of public datasets, cropped to 224 px windows and shown with their labels under the licences below. They are for non-commercial research use.</p>
+          <p>All images in the teaser zooms, the generation gallery and the region viewer are generated by HistoBanana-Gen and its region model. The task demos and the explainer video use test images of public datasets, cropped to 224 px windows and shown with their labels under the licences below. They are for non-commercial research use.</p>
         </div>
         <div class="result-table-wrap" role="region" aria-label="Datasets and licences" tabindex="0">
           <table class="result-table credits-table">
@@ -789,5 +979,9 @@
   <script src="assets/js/metrics.js"></script>
   <script src="assets/js/main.js"></script>
   <script src="assets/js/paint.js"></script>
+  <script src="assets/tasks/wsi/index.js"></script>
+  <script src="assets/js/wsi.js"></script>
+  <script src="assets/data/heldout.js"></script>
+  <script src="assets/js/heldout.js"></script>
 </body>
 </html>

@@ -256,7 +256,7 @@
       for (var k = 0; k < 8; k++) {
         var s = sprite("assets/gen/t2i/" + c.id + ".webp", 4, 2, k);
         s.setAttribute("role", "img");
-        s.setAttribute("aria-label", "Generated H&E patch, seed " + (k + 1) + " of 8, for the prompt: " + c.prompt);
+        s.setAttribute("aria-label", "Generated H&E patch, sample " + (k + 1) + " of 8, for the prompt: " + c.prompt);
         grid.appendChild(s);
       }
       $$(".chip", chips).forEach(function (b) { b.classList.toggle("is-active", b.dataset.id === c.id); b.setAttribute("aria-pressed", String(b.dataset.id === c.id)); });
@@ -479,6 +479,13 @@
     window.HBViewer = { state: function () { return { z: view.z, x: view.x, y: view.y, id: region && region.id, loaded: Object.keys(tiles).filter(function (k) { return tiles[k].ok; }).length }; }, zoomAt: zoomAt };
     var started = false;
     function start() { if (!started) { started = true; show(HB.regions[0]); } }
+    // links elsewhere on the page (data-open-region="<id>") open that region in the viewer
+    document.querySelectorAll("[data-open-region]").forEach(function (a) {
+      a.addEventListener("click", function () {
+        var r = HB.regions.filter(function (x) { return x.id === a.getAttribute("data-open-region"); })[0];
+        if (r) { started = true; show(r); }
+      });
+    });
     if ("IntersectionObserver" in window) {
       new IntersectionObserver(function (es, ob) { if (es[0].isIntersecting) { start(); ob.disconnect(); } }, { rootMargin: "600px" }).observe(root);
     } else start();

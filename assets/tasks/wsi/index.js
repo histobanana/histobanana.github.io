@@ -1,0 +1,1 @@
+window.HBWSI_INDEX=[{"id": "panda", "tab": "Prostate biopsy (PANDA)", "thumb": "assets/tasks/wsi/panda/thumb.webp"}, {"id": "beetle", "tab": "Breast biopsy (BEETLE)", "thumb": "assets/tasks/wsi/beetle/thumb.webp"}, {"id": "brca", "tab": "Breast resection (TCGA, 4 references)", "thumb": "assets/tasks/wsi/brca/thumb.webp"}];
