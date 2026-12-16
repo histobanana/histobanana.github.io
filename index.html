@@ -283,7 +283,7 @@
         <div class="figure-row">
           <figure class="wide-paper-figure">
             <img src="assets/fig/t2i_compute.webp" alt="Scatter plots of FID and H1-FD against GFLOPs per image for HistoBanana-Gen, HistoBanana and five baselines" loading="lazy" width="2000" height="1044">
-            <figcaption><strong>Quality against inference compute on PanHE.</strong> FID and H1-FD against GFLOPs per image. HistoBanana-Gen (ours, star) uses one network evaluation, no VAE and no pathology foundation model. Small dot: HistoBanana, the same network trained with tasks, at the same compute.</figcaption>
+            <figcaption><strong>Quality against inference compute on PanHE.</strong> FID and H1-FD against GFLOPs per image. HistoBanana-Gen (ours, star) uses one network evaluation, no VAE and no pathology foundation model. Small dot: HistoBanana (ours), the same network trained with tasks, at the same compute.</figcaption>
           </figure>
         </div>
       </div>
@@ -707,7 +707,8 @@
               <span class="hx-tag">Why it works</span>
               <p class="hx-kpi"><strong>16 of 16</strong><span>cases transfer with the cell-type word alone</span></p>
               <ul class="hx-list">
-                <li>The marker code alone transfers in 1 of 32. The model reuses a cell type it knows; it does not read marker biology.</li>
+                <li>The marker code alone transfers in 1 of 32. The model reuses a cell type it knows and does not read marker biology.</li>
+                <li>A language model can fill that gap. Given only the marker name, Qwen3-VL-8B picks the cell type (for example &ldquo;immune cells&rdquo; for CD45RB), and the instruction built from its answer transfers on the same four markers in all 8 runs.</li>
               </ul>
             </article>
             <article class="hx-point">
