@@ -101,12 +101,13 @@
       } else if (typeof st[2] === "string") {          // notes, fields, captions: the same two seeds without and with the extra text
         var bst = ctl.best, ln = ctl.lines[2 * bst.example];
         txt = ln.intro; add = "+ " + st[2] + ": " + (ln.note.length > 96 ? ln.note.slice(0, ln.note.lastIndexOf(" ", 96)) + " …" : ln.note);
+        var nt = 2 * bst.seeds.length, ti = 0;          // teaser strips hold only the tiles shown here, in this order
         [[1, "without"], [0, "with " + st[2]]].forEach(function (q) {
-          bst.seeds.forEach(function (j) { tiles.push(tileOf(sprite("assets/gen/controls/" + st[0] + ".webp", ctl.cols, ctl.n, (2 * bst.example + q[0]) * ctl.cols + j), q[1])); });
+          bst.seeds.forEach(function () { tiles.push(tileOf(sprite("assets/gen/teaser/tt_" + st[0] + ".webp", nt, 1, ti++), q[1])); });
         });
       } else {
-        st[2].forEach(function (line) {
-          tiles.push(tileOf(sprite("assets/gen/controls/" + st[0] + ".webp", ctl.cols, ctl.n, line * ctl.cols + (ctl.lines[line].lead || 0)), (st[0] === "scale" ? ctl.lines[line].label.split(" · ")[1] : ctl.lines[line].label.replace(/^skin: /, ""))));
+        st[2].forEach(function (line, i) {
+          tiles.push(tileOf(sprite("assets/gen/teaser/tt_" + st[0] + ".webp", st[2].length, 1, i), (st[0] === "scale" ? ctl.lines[line].label.split(" · ")[1] : ctl.lines[line].label.replace(/^skin: /, ""))));
         });
       }
       var n = 0;
@@ -150,8 +151,8 @@
       for (var k = 0; k + 1 < n; k++) {             // layer k: frame k with frame k + 1 inset at its place, so the target stays sharp
         var f = frames[k], c = frames[k + 1], el = document.createElement("div"), inset = document.createElement("div");
         el.className = "tz-img"; inset.className = "tz-img";
-        el.style.backgroundImage = 'url("assets/gen/teaser/' + id + "_" + k + '.webp")';
-        inset.style.backgroundImage = 'url("assets/gen/teaser/' + id + "_" + (k + 1) + '.webp")';
+        el.style.backgroundImage = 'url("assets/gen/teaser/' + id + "_" + k + '_1024.webp")';
+        inset.style.backgroundImage = 'url("assets/gen/teaser/' + id + "_" + (k + 1) + '_1024.webp")';
         inset.style.inset = "auto"; inset.style.left = (c.x - f.x) / f.side * 100 + "%"; inset.style.top = (c.y - f.y) / f.side * 100 + "%";
         inset.style.width = inset.style.height = c.side / f.side * 100 + "%";
         el.appendChild(inset); wrap.appendChild(el); layers.push(el);
