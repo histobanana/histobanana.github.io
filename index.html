@@ -164,7 +164,7 @@
         <p class="section-kicker">The paper in one paragraph</p>
         <h2>Abstract</h2>
         <p class="lead">
-          Generative models of haematoxylin and eosin (H&amp;E) histology have advanced rapidly with latent diffusion and pathology foundation models (FMs). However, their reliance on pretrained latent spaces for generation and FM embeddings for conditioning can propagate the biases of the underlying models, potentially limiting image fidelity and diversity. We train HistoBanana-Gen, a one-step pixel-space text-to-image generator, from scratch on public H&amp;E images, with no variational autoencoder or FM. Our results indicate that neither is needed: on held-out patients, HistoBanana-Gen sets the state of the art in text-to-image generation. Its Fréchet distance in the feature space of H-optimus-1, an FM unseen in training, is 22% lower than that of the strongest prior model, MuPaD (286 vs. 369). Because sampling takes a single step, the model can be run autoregressively to generate realistic regions of any size, up to whole slides, about five times faster than BigCell. Regions can be generated unconditionally or guided by a low-resolution view or a pathology report. Trained with tasks posed as images inside both of its training stages, one set of weights, HistoBanana, segments, grades and detects while it still generates better than every prior model we compare (H1-FD 338 vs. 369). In a FLAN-style test, a task family held out of training can transfer when its instruction names a class the model was trained on. Samples of HistoBanana-Gen also serve as synthetic training data for few-shot classification. Together, these results show that pixel-based generative pretraining delivers state-of-the-art H&amp;E generation without FMs and transfers beyond realistic image generation.
+          Generative models of haematoxylin and eosin (H&amp;E) histology have advanced rapidly with latent diffusion and pathology foundation models (FMs). However, their reliance on pretrained latent spaces for generation and FM embeddings for conditioning can propagate the biases of the underlying models, potentially limiting image fidelity and diversity. We train HistoBanana-Gen, a one-step pixel-space text-to-image generator, from scratch on public H&amp;E images, with no variational autoencoder or FM. Our results indicate that neither is needed: on held-out patients, HistoBanana-Gen sets the state of the art in text-to-image generation. Its Fréchet distance in the feature space of H-optimus-1, an FM unseen in training, is 22% lower than that of the strongest prior model, MuPaD (286 vs. 369). Because sampling takes a single step, the model can be run autoregressively to generate realistic regions of any size, up to whole slides, about five times faster than BigCell. Regions can be generated unconditionally or guided by a low-resolution view or a pathology report. Trained with tasks posed as images inside both of its training stages, one set of weights, HistoBanana, segments, grades and detects while it still generates better than every prior model we compare (H1-FD 338 vs. 369). In a FLAN-style test, HistoBanana performs virtual immunohistochemistry, a task family never trained, zero-shot. Samples of HistoBanana-Gen also serve as synthetic training data for few-shot classification. Together, these results show that pixel-based generative pretraining delivers state-of-the-art H&amp;E generation without FMs and transfers beyond realistic image generation.
         </p>
         <div class="stat-row" aria-label="Numbers from the paper">
           <div class="stat"><strong>1</strong><span>network evaluation per patch</span></div>
@@ -691,8 +691,8 @@
             <article class="hx-point">
               <span class="hx-tag">Setup</span>
               <ul class="hx-list">
-                <li>HistoBanana-Gen instruction-tuned on every task family except virtual IHC. 8 independent runs, 100k updates each.</li>
-                <li>At test, the instruction names the marker and its cell type: <code class="hx-code">red: lymphocyte (CD3/CD20+)</code>.</li>
+                <li>We instruction-tuned HistoBanana-Gen on every task family except virtual IHC, in 8 independent runs of 100k updates each.</li>
+                <li>At test, the instruction gives only the marker name. A language model (Qwen3-VL-8B, text only) maps it to a cell type the model knows, and the instruction asks for those cells painted in red: <code class="hx-code">red: immune cells (CD45RB+)</code>.</li>
                 <li>A run passes pre-registered gates: above chance, and at least a quarter of the way to a supervised model.</li>
               </ul>
             </article>
@@ -700,23 +700,24 @@
               <span class="hx-tag">Result</span>
               <p class="hx-kpi"><strong>4 of 5</strong><span>learnable markers transfer in all 8 runs</span></p>
               <ul class="hx-list">
-                <li>CD3/CD20 matches the supervised model (mIoU .585 vs .585; chance .492).</li>
+                <li>CD3/CD20, CD45RB, panCK and CD235a transfer zero-shot from the marker name.</li>
+                <li>CD3/CD20 matches the supervised model: mIoU .587 against .585, with chance at .492.</li>
               </ul>
             </article>
             <article class="hx-point">
               <span class="hx-tag">Why it works</span>
               <p class="hx-kpi"><strong>16 of 16</strong><span>cases transfer with the cell-type word alone</span></p>
               <ul class="hx-list">
-                <li>The marker code alone transfers in 1 of 32. The model reuses a cell type it knows and does not read marker biology.</li>
-                <li>A language model can fill that gap. Given only the marker name, Qwen3-VL-8B picks the cell type (for example &ldquo;immune cells&rdquo; for CD45RB), and the instruction built from its answer transfers on the same four markers in all 8 runs.</li>
+                <li>The marker code alone transfers in 1 of 32. The model does not read marker biology from the code. The language model supplies it.</li>
+                <li>Writing the cell type in by hand gives the same four markers (see All numbers).</li>
               </ul>
             </article>
             <article class="hx-point">
               <span class="hx-tag">Limits</span>
               <ul class="hx-list">
-                <li>&alpha;SMA stays at chance. ERG, MIST1 and MNDA cannot be judged.</li>
+                <li>&alpha;SMA stays at chance. ERG, MIST1 and MNDA cannot be judged, because the supervised model is at chance on them too.</li>
                 <li>Zero-shot stays below HistoBanana trained on the markers.</li>
-                <li>Cell detection transfers; nucleus instances and Gleason grading do not.</li>
+                <li>Cell detection transfers. Nucleus instances and Gleason grading do not.</li>
               </ul>
             </article>
           </div>
@@ -725,14 +726,14 @@
               <div class="hx-panel-head"><span class="hx-letter">a</span><span>Zero-shot answers on held-out crops</span></div>
               <div class="hx-cols hx-cols-3" aria-hidden="true"><span>H&amp;E</span><span>zero-shot answer</span><span>IF truth</span></div>
               <div class="hx-examples" data-hx-ex></div>
-              <figcaption>SegPath test crops at 0.5 &micro;m/px, from one run. Each crop is the one closest to the marker&rsquo;s median score.</figcaption>
+              <figcaption>SegPath test crops at 0.5 &micro;m/px, from one run, each with the instruction the language model built. Each crop is the one closest to the marker&rsquo;s median score.</figcaption>
             </figure>
             <div class="hx-charts">
               <figure class="hx-panel">
-                <div class="hx-panel-head"><span class="hx-letter">b</span><span>Virtual IHC, never trained: test mIoU per marker</span></div>
+                <div class="hx-panel-head"><span class="hx-letter">b</span><span>Virtual IHC from the marker name: test mIoU per marker</span></div>
                 <div class="hx-legend" data-hx-legend="flan" aria-hidden="true"></div>
                 <div class="hx-chart" data-hx-chart="flan"></div>
-                <figcaption>One dot per run; filled = passes the gates. Hover for values.</figcaption>
+                <figcaption>One dot per run. Filled dots pass the gates. Hover or tap for values.</figcaption>
               </figure>
               <figure class="hx-panel">
                 <div class="hx-panel-head"><span class="hx-letter">c</span><span>Three other held-out families</span></div>
@@ -753,7 +754,7 @@
           <div class="hx-points">
             <article class="hx-point">
               <span class="hx-tag">One pass</span>
-              <p class="hx-kpi"><strong>.58 / .54</strong><span>binding accuracy (two runs); chance .46</span></p>
+              <p class="hx-kpi"><strong>.58 / .54</strong><span>binding accuracy in two runs, against .46 for chance</span></p>
             </article>
             <article class="hx-point is-key">
               <span class="hx-tag">Clause by clause</span>

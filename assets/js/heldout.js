@@ -83,11 +83,19 @@
     });
     return maxOff;
   }
+  function wrapLines(lines, n) {
+    /* Split a long sub-label into two lines at the last space or slash that fits. */
+    var sub = lines[1];
+    if (!sub || sub.length <= n) return lines;
+    var cut = Math.max(sub.lastIndexOf(" ", n), sub.lastIndexOf("/", n - 1) + 1);
+    if (cut <= 0) return lines;
+    return [lines[0], sub.slice(0, cut).trim(), sub.slice(cut).trim()];
+  }
   function diamond(cx, cy, r) { return "M" + cx + " " + (cy - r) + "L" + (cx + r) + " " + cy + "L" + cx + " " + (cy + r) + "L" + (cx - r) + " " + cy + "Z"; }
 
   function dotplot(box, spec) {
     var W = Math.max(260, box.clientWidth), narrow = W < 420;
-    var labelW = Math.min(spec.labelW, Math.round(W * (narrow ? .3 : .32)));
+    var labelW = Math.min(spec.labelW, Math.round(W * (narrow ? (spec.narrowFrac || .3) : .32)));
     var x0 = labelW + 10, x1 = W - 12, lo = spec.domain[0], hi = spec.domain[1];
     var x = function (v) { return x0 + (v - lo) / (hi - lo) * (x1 - x0); };
     var top = spec.refLine ? 20 : 4, y = top, rows = [];
@@ -95,9 +103,10 @@
       var gy = y;
       if (g.label) y += 22;
       g.rows.forEach(function (r) {
+        r.lines = wrapLines(r.lines, Math.floor((labelW - 10) / 6.4));
         var dots = r.marks.filter(function (m) { return m.dot; });
         var off = swarm(dots, x);
-        var hgt = Math.max(spec.minRow || 40, 2 * off + 2 * R + 16);
+        var hgt = Math.max(spec.minRow || 40, 2 * off + 2 * R + 16, r.lines.length > 2 ? 54 : 0);
         rows.push({ g: g, r: r, y: y + hgt / 2, h: hgt });
         y += hgt;
       });
@@ -120,8 +129,9 @@
     rows.forEach(function (o, i) {
       var g = s("g", { class: o.g.muted ? "is-muted" : null }, svg), r = o.r, cy = o.y, half = Math.min(o.h / 2 - 5, 16);
       if (i && rows[i - 1].g === o.g) s("line", { class: "row-sep", x1: 8, x2: W - 8, y1: cy - o.h / 2, y2: cy - o.h / 2 }, g);
-      s("text", { class: "row-label", x: 10, y: cy - (r.lines[1] ? 2 : -4) }, g, r.lines[0]);
-      if (r.lines[1]) s("text", { class: "row-sub", x: 10, y: cy + 13 }, g, r.lines[1]);
+      var ly = cy - (r.lines.length > 2 ? 9 : r.lines[1] ? 2 : -4);
+      s("text", { class: "row-label", x: 10, y: ly }, g, r.lines[0]);
+      r.lines.slice(1).forEach(function (t, j) { s("text", { class: "row-sub", x: 10, y: ly + 15 + 13 * j }, g, t); });
       function tick(m) {
         var gg = s("g", { "data-tip": m.tip }, g);
         s("line", { class: m.cls, x1: x(m.v), x2: x(m.v), y1: cy - half, y2: cy + half }, gg);
@@ -187,7 +197,8 @@
         marks.push({ dot: true, cls: "m-seed" + (m.gated && !sd.ok ? " is-fail" : ""), v: sd.v,
                      tip: name + "zero-shot run " + (sd.seed - 4) + ": " + f(sd.v, 3) + " · " + verdict });
       });
-      groups[m.gated ? 0 : 1].rows.push({ lines: [m.marker, "“" + m.cls + "”"], marks: marks });
+      var sub = /^none/.test(m.cls) ? "marker code only" : "“" + m.cls + "”";
+      groups[m.gated ? 0 : 1].rows.push({ lines: [m.marker, sub], marks: marks });
     });
     return { groups: groups, domain: [.3, .8], ticks: [.3, .4, .5, .6, .7, .8], labelW: 118, minRow: 42,
              axisTitle: "test mIoU, 12,833 SegPath test tiles",
@@ -206,7 +217,7 @@
       });
       return { lines: [fm.family, fm.metric], marks: marks };
     });
-    return { groups: [{ rows: rows }], domain: [0, .9], ticks: [0, .2, .4, .6, .8], labelW: 136, minRow: 40,
+    return { groups: [{ rows: rows }], domain: [0, .9], ticks: [0, .2, .4, .6, .8], labelW: 136, narrowFrac: .42, minRow: 40,
              tickFmt: function (t) { return t === 0 ? "0" : f(t, 1); }, axisTitle: "test score, 2 runs × 24k updates",
              aria: "Dot plot of three other held-out families: cell detection transfers, nucleus instances and Gleason grading do not." };
   }
@@ -245,22 +256,25 @@
   /* ---------- tables (the paper's tables, from the same data) ---------- */
   var FAM_CLASS = { det: "cell types", inst: "nucleus", grade: "Gleason grades" };
   function flanTable(box) {
-    var rows = D.flan.markers.map(function (m) {
-      var v = m.seeds.map(function (x) { return x.v; });
-      return "<tr><th scope=\"row\">" + esc(m.marker) + (m.gated ? "" : "*") + "</th><td class=\"txt\">" + esc(m.cls) + "</td><td>" + f(m.chance, 3) +
-        "</td><td>" + f(m.sup, 3) + "</td><td>" + f(m.mean, 3) + " (" + f(m.lo, 3) + "–" + f(m.hi, 3) + ")</td><td>" +
-        (m.gated ? m.passing + " / " + v.length : "–") + "</td><td>" + f(m.hb, 3) + "</td></tr>";
-    }).join("");
+    function rowsOf(list, hb) {
+      return list.map(function (m) {
+        return "<tr><th scope=\"row\">" + esc(m.marker) + (m.gated ? "" : "*") + "</th><td class=\"txt\">" + esc(m.cls) + "</td><td>" + f(m.chance, 3) +
+          "</td><td>" + f(m.sup, 3) + "</td><td>" + f(m.mean, 3) + " (" + f(m.lo, 3) + "–" + f(m.hi, 3) + ")</td><td>" +
+          (m.gated ? m.passing + " / " + m.seeds.length : "–") + "</td><td>" + (hb ? f(m.hb, 3) : "–") + "</td></tr>";
+      }).join("");
+    }
     var fam = D.flan.families.map(function (fm) {
       var pass = fm.seeds.filter(function (x) { return x.ok; }).length;
       return "<tr><th scope=\"row\">" + esc(fm.family) + ", " + fm.metric + "</th><td class=\"txt\">" + FAM_CLASS[fm.id] + "</td><td>" + f(fm.chance, 3) +
         "</td><td>" + f(fm.sup, 3) + "</td><td>" + fm.seeds.map(function (x) { return f(x.v, 3); }).join(", ") + "</td><td>" + pass + " / " + fm.seeds.length + "</td><td>–</td></tr>";
     }).join("");
+    var grp = function (t) { return "<tr class=\"group\"><th scope=\"colgroup\" colspan=\"7\">" + t + "</th></tr>"; };
     box.innerHTML = '<div class="result-table-wrap" role="region" aria-label="Held-out task families, all numbers" tabindex="0"><table class="result-table num-table">' +
-      "<thead><tr><th scope=\"col\">Held-out task</th><th scope=\"col\" class=\"txt\">Class named</th><th scope=\"col\">Chance</th><th scope=\"col\">Supervised</th><th scope=\"col\">Zero-shot, mean (range)</th><th scope=\"col\">Runs passing</th><th scope=\"col\">HistoBanana</th></tr></thead><tbody>" +
-      "<tr class=\"group\"><th scope=\"colgroup\" colspan=\"7\">Virtual IHC, test mIoU (8 runs × 100k updates)</th></tr>" + rows +
-      "<tr class=\"group\"><th scope=\"colgroup\" colspan=\"7\">Other families (2 runs × 24k updates)</th></tr>" + fam + "</tbody></table></div>" +
-      '<p class="result-note">Chance: the best constant map (virtual IHC, grading) or haematoxylin thresholding (detection, instances). Supervised: a reference model trained on the family (virtual IHC: 6k updates). *The supervised model is at chance, so these markers are not judged. HistoBanana trains on the markers; same readout, its own instruction.</p>';
+      "<thead><tr><th scope=\"col\">Held-out task</th><th scope=\"col\" class=\"txt\">Cell type in the instruction</th><th scope=\"col\">Chance</th><th scope=\"col\">Supervised</th><th scope=\"col\">Zero-shot, mean (range)</th><th scope=\"col\">Runs passing</th><th scope=\"col\">HistoBanana</th></tr></thead><tbody>" +
+      grp("Virtual IHC from the marker name, cell type chosen by the language model, test mIoU (8 runs × 100k updates)") + rowsOf(D.flan.markers, true) +
+      grp("Ablation: cell type written by hand into the instruction") + rowsOf(D.flan.hand, false) +
+      grp("Other families (2 runs × 24k updates)") + fam + "</tbody></table></div>" +
+      '<p class="result-note">Chance is the best constant map (virtual IHC, grading) or haematoxylin thresholding (detection, instances). Supervised is a reference model trained on the family (virtual IHC: 6k updates). *The supervised model is at chance, so these markers are not judged. For ERG and MNDA the language model answered &ldquo;none&rdquo;, and the instruction carries the marker code alone. HistoBanana trains on the markers and is read the same way with its own instruction.</p>';
   }
   function multiTable(box) {
     var M = D.multi, two = function (a, k, d) { return a.seeds.map(function (x) { return f(x[k], d); }).join(" / "); };
