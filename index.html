@@ -295,7 +295,7 @@
         <div class="section-heading">
           <p class="section-kicker">Region model · up to whole slides</p>
           <h2>Large regions</h2>
-          <p>Generated regions in a viewer: without a prompt, inside a tissue outline, and from a report summary. Drag to pan; scroll, pinch or use the buttons to zoom. Nothing here is a real slide: the whole-slide examples only borrow the tissue outline of a held-out slide. The regions come from the region model: 8 and 2 µm/px levels as in the first version, and a patch level trained for a further 3,000 updates on curated whole-slide crops; each viewer notes how its region was made. The unconditional and report benchmarks further down use the same model; the organ-prompt table uses the first version of the region model, as in the paper.</p>
+          <p>Generated regions in a viewer: without a prompt, inside a tissue outline, and from a report summary. Drag to pan; scroll, pinch or use the buttons to zoom. Nothing here is a real slide: the whole-slide examples only borrow the tissue outline of a held-out slide. The regions come from the region model, whose patch level was trained for a further 3,000 updates on curated whole-slide crops; each viewer notes how its region was made. Every benchmark further down uses the same model.</p>
         </div>
         <div class="viewer-shell" data-viewer>
           <div class="viewer-thumbs" data-viewer-thumbs role="tablist" aria-label="Generated region"></div>
@@ -612,7 +612,7 @@
               </tbody>
             </table>
           </div>
-          <p class="result-note">A 32,768 × 32,768 px region takes 19 min on one A100, against 98 min for BigCell from a UNI-2h grid.</p>
+          <p class="result-note">A 32,768 × 32,768 px region takes 20 min on one A100, against 98 min for BigCell from a UNI-2h grid.</p>
         </div>
 
         <div class="benchmark-comparison">
@@ -620,7 +620,7 @@
             <h3>Prompts and reports to regions on LargeHE</h3>
             <p>The same benchmark with a text condition. With an organ prompt, each 4,096 px test square is generated from the organ of its slide and scored with the KIDs above. With a report, following BigCell’s report-to-region evaluation, an 8,192 px region is generated from a summary of a held-out TCGA patient’s report and scored by how closely slide–text encoders match it to that report. An organ prompt lowers our region KID on every source; from reports, our regions match their report above chance but trail BigCell, which reaches the level of real regions.</p>
           </div>
-          <p class="table-label">Organ prompt, paper region cascade: KID × 1000 ↓ on 4,096 px squares</p>
+          <p class="table-label">Organ prompt: KID × 1000 ↓ on 4,096 px squares</p>
           <div class="result-table-wrap" role="region" aria-label="Organ prompt on LargeHE" tabindex="0">
             <table class="result-table num-table compact-table">
               <thead>
@@ -628,14 +628,14 @@
               </thead>
               <tbody>
                 <tr class="group"><th scope="colgroup" colspan="5">HISTAI test set</th></tr>
-                <tr><th scope="row">empty</th><td><strong>49</strong></td><td><strong>24</strong></td><td><strong>28</strong></td><td>1.5</td></tr>
-                <tr class="ours"><th scope="row">organ</th><td><strong>49</strong></td><td>37</td><td>47</td><td><strong>0.87</strong></td></tr>
+                <tr><th scope="row">empty</th><td>40</td><td><strong>24</strong></td><td><strong>28</strong></td><td>1.5</td></tr>
+                <tr class="ours"><th scope="row">organ</th><td><strong>39</strong></td><td>37</td><td>48</td><td><strong>0.84</strong></td></tr>
                 <tr class="group"><th scope="colgroup" colspan="5">TCGA/GTEx, held out</th></tr>
-                <tr><th scope="row">empty</th><td>47</td><td>37</td><td>34</td><td>1.7</td></tr>
-                <tr class="ours"><th scope="row">organ</th><td><strong>40</strong></td><td><strong>23</strong></td><td><strong>25</strong></td><td><strong>0.88</strong></td></tr>
+                <tr><th scope="row">empty</th><td>37</td><td>38</td><td>35</td><td>1.6</td></tr>
+                <tr class="ours"><th scope="row">organ</th><td><strong>29</strong></td><td><strong>22</strong></td><td><strong>26</strong></td><td><strong>0.75</strong></td></tr>
                 <tr class="group"><th scope="colgroup" colspan="5">IDC collections</th></tr>
-                <tr><th scope="row">empty</th><td>82</td><td>35</td><td><strong>30</strong></td><td>1.7</td></tr>
-                <tr class="ours"><th scope="row">organ</th><td><strong>70</strong></td><td><strong>25</strong></td><td>34</td><td><strong>1.2</strong></td></tr>
+                <tr><th scope="row">empty</th><td>63</td><td>35</td><td><strong>31</strong></td><td>1.5</td></tr>
+                <tr class="ours"><th scope="row">organ</th><td><strong>57</strong></td><td><strong>25</strong></td><td>35</td><td><strong>0.87</strong></td></tr>
               </tbody>
             </table>
           </div>
@@ -653,7 +653,7 @@
               </tbody>
             </table>
           </div>
-          <p class="result-note">Numbers from the paper. The organ-prompt table and the comparison given the real region use the first version of the region model; the report table uses the current one. Organ prompt: bold is the better of the two prompts; no baseline takes an organ prompt. Given the real region instead of text (first version of the region model), BigCell (from UNI-2h features of every tile at full resolution) reconstructs cells more closely than ours (from the region at 8 µm/px): cell KID 5.3–10 against 22–65, but architecture KID 4.8–7.4 against 0.6–1.5. Reports: sim. is the cosine between each region and its own report, pairs between non-matching ones; R@k is report-to-region retrieval among the 150 regions (chance R@1 .007); bold is the better generator. TITAN partly favours BigCell, whose report route is built on TITAN text tokens, but BigCell also leads under PRISM. Tissue share: mean fraction of tissue pixels per region; many BigCell regions are mostly glass, which may lower its scores, and it leads regardless. See a region generated from a report in the viewer: <a href="#regions" data-open-region="report_a">first version</a> or <a href="#regions" data-open-region="report_b">current region model</a>.</p>
+          <p class="result-note">Numbers from the paper. Organ prompt: bold is the better of the two prompts; no baseline takes an organ prompt. Given the real region instead of text, BigCell (from UNI-2h features of every tile at full resolution) reconstructs cells more closely than ours (from the region at 8 µm/px): cell KID 5.3–10 against 17–53, but architecture KID 4.8–7.4 against 0.6–1.2. Reports: sim. is the cosine between each region and its own report, pairs between non-matching ones; R@k is report-to-region retrieval among the 150 regions (chance R@1 .007); bold is the better generator. TITAN partly favours BigCell, whose report route is built on TITAN text tokens, but BigCell also leads under PRISM. Tissue share: mean fraction of tissue pixels per region; many BigCell regions are mostly glass, which may lower its scores, and it leads regardless. See a region generated from a report in the <a href="#regions" data-open-region="report_b">viewer</a>.</p>
         </div>
 
         <div class="benchmark-comparison">
