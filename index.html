@@ -95,7 +95,7 @@
         <div class="hero-art" aria-hidden="true">
           <div class="hero-mosaic" data-hero-mosaic></div>
           <div class="hero-halo"></div>
-          <img src="assets/img/banana.png" alt="" data-mascot>
+          <img src="assets/img/banana.webp" alt="" width="858" height="586" fetchpriority="high" data-mascot>
         </div>
       </div>
     </section>
@@ -329,7 +329,7 @@
           <div class="task-pipeline">
             <article class="pipeline-card input-card">
               <span class="card-label">Input · H&amp;E, 224 px</span>
-              <img class="task-image" alt="" data-ex-input>
+              <img class="task-image" alt="" loading="lazy" data-ex-input>
               <span class="card-foot" data-ex-inputfoot></span>
             </article>
             <div class="pipeline-arrow">
@@ -348,7 +348,7 @@
                 <span class="comparison-hint">drag the divider</span>
               </div>
               <div class="compare" data-ex-compare>
-                <img class="task-image" alt="" data-ex-base>
+                <img class="task-image" alt="" loading="lazy" data-ex-base>
                 <canvas width="224" height="224" data-ex-canvas></canvas>
                 <div class="compare-divider" data-ex-divider role="slider" tabindex="0" aria-label="Divider between prediction and ground truth" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><span></span></div>
                 <span class="compare-tag tag-left">prediction</span>
@@ -400,8 +400,8 @@
                   <button type="button" data-tls-zoom="reset" aria-label="Reset view"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
                 </div>
                 <div class="tls-inner" data-tls-inner>
-                  <img alt="Low-resolution view of a held-out TCGA slide" data-tls-img>
-                  <img class="tls-heat" alt="" data-tls-heat>
+                  <img alt="Low-resolution view of a held-out TCGA slide" loading="lazy" data-tls-img>
+                  <img class="tls-heat" alt="" loading="lazy" data-tls-heat>
                   <svg class="tls-dots tls-truth" data-tls-truth aria-hidden="true"></svg>
                   <svg class="tls-dots" data-tls-dots aria-hidden="true"></svg>
                 </div>
@@ -417,7 +417,7 @@
             </div>
             <div class="tls-detail">
               <span class="card-label">Detail of the selected spot</span>
-              <img alt="A field of the slide and the model's dot map for it" data-tls-pair>
+              <img alt="A field of the slide and the model's dot map for it" loading="lazy" data-tls-pair>
               <p class="result-note" data-tls-detailtext>Tap a circle on the slide to see that spot: the tissue on the left, the model's dot map on the right.</p>
             </div>
           </div>
@@ -485,7 +485,7 @@
             <div class="play-left">
               <div class="play-instruction"><span class="prompt-label">Instruction</span><span data-play-instruction></span></div>
               <div class="play-canvas-wrap" data-play-wrap>
-                <img alt="H&amp;E image to segment" data-play-img draggable="false">
+                <img alt="H&amp;E image to segment" loading="lazy" data-play-img draggable="false">
                 <canvas width="224" height="224" data-play-canvas aria-label="Painting canvas"></canvas>
                 <div class="brush-cursor" data-play-cursor hidden></div>
               </div>

@@ -49,10 +49,18 @@
     }
     ctx.putImageData(img, 0, 0);
   }
+  // sprites are CSS backgrounds, which browsers fetch at once; set them only when the tile nears the viewport
+  var lazyBg = "IntersectionObserver" in window ? new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      e.target.style.backgroundImage = 'url("' + e.target.dataset.bg + '")';
+      lazyBg.unobserve(e.target);
+    });
+  }, { rootMargin: "800px 0px" }) : null;
   function sprite(url, cols, nr, idx) {
     var el = document.createElement("div");
     el.className = "sprite";
-    el.style.backgroundImage = 'url("' + url + '")';
+    if (lazyBg) { el.dataset.bg = url; lazyBg.observe(el); } else el.style.backgroundImage = 'url("' + url + '")';
     el.style.backgroundSize = cols * 100 + "% " + nr * 100 + "%";
     var cx = idx % cols, cy = (idx - cx) / cols;
     el.style.backgroundPosition = (cols > 1 ? cx / (cols - 1) * 100 : 0) + "% " + (nr > 1 ? cy / (nr - 1) * 100 : 0) + "%";
