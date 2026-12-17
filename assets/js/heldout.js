@@ -1,4 +1,4 @@
-/* Held-out task families and several bindings: example tiles, dot plots and tables, drawn from window.HB_HELDOUT
+/* Held-out task families and several pairs: example tiles, dot plots and tables, drawn from window.HB_HELDOUT
    (assets/data/heldout.js, generated from the saved results of the preprint figures). Plain JS, no dependencies. */
 (function () {
   "use strict";
@@ -221,7 +221,7 @@
              tickFmt: function (t) { return t === 0 ? "0" : f(t, 1); }, axisTitle: "test score, 2 runs × 24k updates",
              aria: "Dot plot of three other held-out families: cell detection transfers, nucleus instances and Gleason grading do not." };
   }
-  var MB_LINES = { F: ["One pass", "whole instruction"], R1: ["Clause-trained", "run in one pass"], R: ["Clause by clause", "one binding per pass"],
+  var MB_LINES = { F: ["One pass", "whole instruction"], R1: ["Clause-trained", "run in one pass"], R: ["Clause by clause", "one pair per pass"],
                    P: ["Parser + calls", "Qwen3-VL-8B + code"] };
   function multiSpec() {
     var groups = [{ rows: [] }, { label: "System route", band: true, rows: [] }];
@@ -234,9 +234,9 @@
       });
       groups[r.who === "system" ? 1 : 0].rows.push({ lines: MB_LINES[r.id], marks: marks });
     });
-    return { groups: groups, domain: [.4, .9], ticks: [.4, .5, .6, .7, .8, .9], labelW: 140, minRow: 44, axisTitle: "binding accuracy",
+    return { groups: groups, domain: [.4, .9], ticks: [.4, .5, .6, .7, .8, .9], labelW: 140, minRow: 44, axisTitle: "pair accuracy",
              refLine: { v: D.multi.chance, label: "chance " + f(D.multi.chance, 2), tip: "<b>Chance</b><br>one random bound colour per region: " + f(D.multi.chance, 2) },
-             aria: "Dot plot of binding accuracy per readout and run, for new and trained colour–class pairs, against chance." };
+             aria: "Dot plot of pair accuracy per readout and run, for new and trained colour–class pairs, against chance." };
   }
 
   /* ---------- legends ---------- */
@@ -284,11 +284,11 @@
       return "<tr" + (r.id === "R" ? ' class="ours"' : "") + "><th scope=\"row\">" + esc(MB_LINES[r.id][0]) + (r.id === "R1" ? " (one pass)" : "") +
         "</th><td class=\"txt\">" + who[r.id] + "</td><td>" + b(two(r, "held", 2)) + "</td><td>" + b(two(r, "trained", 2)) + "</td><td>" + two(r, "depth", 2) + "</td></tr>";
     }).join("");
-    box.innerHTML = '<div class="result-table-wrap" role="region" aria-label="Several bindings, all numbers" tabindex="0"><table class="result-table num-table">' +
+    box.innerHTML = '<div class="result-table-wrap" role="region" aria-label="Several pairs, all numbers" tabindex="0"><table class="result-table num-table">' +
       "<thead><tr><th scope=\"col\">Readout</th><th scope=\"col\" class=\"txt\">Who composes</th><th scope=\"col\">New colour</th><th scope=\"col\">Trained colour</th><th scope=\"col\">Three modifiers, F1</th></tr></thead><tbody>" +
       "<tr><th scope=\"row\">Chance</th><td class=\"txt\">–</td><td>" + f(M.chance, 2) + "</td><td>" + f(M.chance, 2) + "</td><td>" + f(M.depth_chance, 2) + "</td></tr>" + rows +
       "</tbody></table></div>" +
-      '<p class="result-note">Two runs. Binding accuracy: share of class regions painted in their own bound colour, over ' + M.n + " held-out items with 2 or 3 bindings, one of them in a colour never paired with that class in training (new colour), and over the same items in trained colours. Chance: one random bound colour per region. Three modifiers: " + M.depth_n + " held-out items combining a format, a filter and an operation, scored by tolerant F1 at 1 px.</p>";
+      '<p class="result-note">Two runs. Pair accuracy: share of class regions painted in their own bound colour, over ' + M.n + " held-out items with 2 or 3 pairs, one of them in a colour never paired with that class in training (new colour), and over the same items in trained colours. Chance: one random bound colour per region. Three modifiers: " + M.depth_n + " held-out items combining a format, a filter and an operation, scored by tolerant F1 at 1 px.</p>";
   }
 
   /* ---------- mount ---------- */

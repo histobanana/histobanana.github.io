@@ -748,19 +748,19 @@
         <div class="benchmark-comparison hx" id="bindings" data-hx-multi>
           <div class="comparison-heading">
             <div class="hx-kicker">Composition</div>
-            <h3>Several bindings in one instruction</h3>
-            <p>The model follows one <code class="hx-code">colour: class</code> binding, but with several in one instruction a single pass blends the colours. Running it one clause at a time keeps them apart.</p>
+            <h3>Several colour&ndash;class pairs in one instruction</h3>
+            <p>The model follows one <code class="hx-code">colour: class</code> pair, but with several in one instruction a single pass blends the colours. Running it one clause at a time keeps them apart.</p>
           </div>
           <div class="hx-points">
             <article class="hx-point">
               <span class="hx-tag">One pass</span>
-              <p class="hx-kpi"><strong>.58 / .54</strong><span>binding accuracy in two runs, against .46 for chance</span></p>
+              <p class="hx-kpi"><strong>.58 / .54</strong><span>pair accuracy in two runs, against .46 for chance</span></p>
             </article>
             <article class="hx-point is-key">
               <span class="hx-tag">Clause by clause</span>
               <p class="hx-kpi"><strong>.78</strong><span>in both runs</span></p>
               <ul class="hx-list">
-                <li>Each forward pass adds one binding to its own previous answer. Colour&ndash;class pairs never seen in training score as well as trained ones.</li>
+                <li>Each forward pass adds one pair to its own previous answer. Colour&ndash;class pairs never seen in training score as well as trained ones.</li>
               </ul>
             </article>
           </div>
@@ -774,7 +774,7 @@
             </figure>
             <div class="hx-charts">
               <figure class="hx-panel">
-                <div class="hx-panel-head"><span class="hx-letter">b</span><span>Binding accuracy, 224 held-out items</span></div>
+                <div class="hx-panel-head"><span class="hx-letter">b</span><span>Pair accuracy, 224 held-out items</span></div>
                 <div class="hx-legend" data-hx-legend="multi" aria-hidden="true"></div>
                 <div class="hx-chart" data-hx-chart="multi"></div>
                 <figcaption>Two runs per readout. System route: Qwen3-VL-8B parses the instruction and code composes the masks.</figcaption>
